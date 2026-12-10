@@ -894,6 +894,10 @@
     #emk-lp .emk-res__mark { margin: 0 0 -8px; width: auto; height: 40px; background: none; border-radius: 0; font-size: 72px; line-height: .9; font-weight: 800; color: var(--gold); font-family: 'DM Sans', sans-serif; }
     #emk-lp .emk-res__by { display: flex; flex-direction: row; align-items: center; gap: 16px; padding-top: 24px; margin-top: auto; }
     #emk-lp .emk-res__q { flex: 1; }
+    /* Fällbara långa recensioner */
+    #emk-lp .emk-res__q.is-folded { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; flex:0 0 auto; }
+    #emk-lp .emk-fold { align-self:flex-start; margin:8px 0 24px; padding:0; background:none; border:0; color:var(--gold); font:700 15px 'DM Sans',sans-serif; cursor:pointer; }
+    #emk-lp .emk-fold:hover { text-decoration:underline; }
     #emk-lp .emk-res__who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     #emk-lp .emk-res__av { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; display: block;
       box-shadow: 0 0 0 2px #181715, 0 0 0 3px rgba(223,164,56,.55); }
@@ -1074,6 +1078,20 @@
     <div class="emk-wrap">
       <div class="emk-res__viewport">
       <div class="emk-res__grid" id="emk-res-grid" aria-roledescription="karusell" aria-label="Kundrecensioner">
+        <figure class="emk-res__card">
+          <div class="emk-res__body">
+            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
+            <blockquote class="emk-res__q">EMK Marketing har jobbat med Fjällfrid för att öka beläggningen i anläggningen under några år. Arbetet har varit väldigt lyckosamt och EMK Marketing har varit snabba och genomfört bra kampanjer för oss. Vi kan verkligen rekommendera EMK Marketing som en bra effektiv partner när det gäller marknadsföring.</blockquote>
+            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/hakan-svanberg.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">Håkan Svanberg</span><span class="emk-res__role">Fjällfrid – Svanberg &amp; Co Invest AB</span></span></figcaption>
+          </div>
+        </figure>
+        <figure class="emk-res__card">
+          <div class="emk-res__body">
+            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
+            <blockquote class="emk-res__q">Vi kan rekommendera EMK Marketing. De var mycket professionella att arbeta med och satte sig tidigt in i vad vi ville uppnå och förstod snabbt vår vision. Det var lätt att bolla idéer med dem om hur bilderna skulle spegla oss. Vi kände oss i trygga händer under hela processen. Vi kommer anlita EMK Marketing igen.</blockquote>
+            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/anders-eliasson.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">Anders Eliasson</span><span class="emk-res__role">Eliasson &amp; Partners</span></span></figcaption>
+          </div>
+        </figure>
         <figure class="emk-res__card">
           <div class="emk-res__body">
             <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
@@ -1624,6 +1642,18 @@
   var nav=document.querySelector('#emk-lp .emk-nav'); if(!nav) return;
   function on(){ nav.classList.toggle('is-scrolled', window.scrollY > 40); }
   on(); window.addEventListener('scroll', on, {passive:true});
+})();
+</script>
+<script>
+(function(){
+  var LIMIT=190;
+  document.querySelectorAll('#emk-lp .emk-res__q').forEach(function(q){
+    if(q.textContent.length<=LIMIT||q.dataset.fold)return;
+    q.dataset.fold='1'; q.classList.add('is-folded');
+    var b=document.createElement('button'); b.type='button'; b.className='emk-fold'; b.textContent='Läs mer'; b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',function(e){e.stopPropagation();var open=q.classList.toggle('is-folded')===false;b.textContent=open?'Visa mindre':'Läs mer';b.setAttribute('aria-expanded',open?'true':'false');});
+    q.insertAdjacentElement('afterend',b);
+  });
 })();
 </script>
 </body>

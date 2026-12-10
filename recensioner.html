@@ -59,6 +59,9 @@ body::before{content:"";position:absolute;inset:0 0 auto 0;height:1000px;z-index
 .rc{break-inside:avoid;margin:0 0 16px;padding:32px;border-radius:24px;background:rgba(26,25,23,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:24px}
 .qm{font-weight:800;font-size:64px;line-height:.6;height:24px;color:var(--gold)}
 .rc blockquote{margin:0;font-size:17px;line-height:1.55;color:var(--ink)}
+.rc blockquote.is-folded{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.emk-fold{align-self:flex-start;margin:0;padding:0;background:none;border:0;color:var(--gold);font:700 15px var(--display,"DM Sans",sans-serif);cursor:pointer}
+.emk-fold:hover{text-decoration:underline}
 .rc figcaption{display:flex;align-items:center;gap:16px;padding-top:24px;border-top:1px solid rgba(245,241,232,.1)}
 .rc img,.rc .ini{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #1A1917,0 0 0 3px rgba(223,164,56,.55)}
 .rc .ini{display:grid;place-items:center;background:#24221e;color:var(--gold);font-weight:800;font-size:16px}
@@ -96,6 +99,10 @@ body::before{content:"";position:absolute;inset:0 0 auto 0;height:1000px;z-index
     <p>Riktiga ord från företag och organisationer vi har gjort film och innehåll åt.</p>
   </section>
   <section class="grid" aria-label="Kundrecensioner">
+    <figure class="rc"><span class="qm" aria-hidden="true">&ldquo;</span><blockquote>EMK Marketing har jobbat med Fjällfrid för att öka beläggningen i anläggningen under några år. Arbetet har varit väldigt lyckosamt och EMK Marketing har varit snabba och genomfört bra kampanjer för oss. Vi kan verkligen rekommendera EMK Marketing som en bra effektiv partner när det gäller marknadsföring.</blockquote>
+      <figcaption><img src="images/web/av/hakan-svanberg.jpg" alt="" loading="lazy" width="48" height="48"><span><b>Håkan Svanberg</b>Fjällfrid – Svanberg &amp; Co Invest AB</span></figcaption></figure>
+    <figure class="rc"><span class="qm" aria-hidden="true">&ldquo;</span><blockquote>Vi kan rekommendera EMK Marketing. De var mycket professionella att arbeta med och satte sig tidigt in i vad vi ville uppnå och förstod snabbt vår vision. Det var lätt att bolla idéer med dem om hur bilderna skulle spegla oss. Vi kände oss i trygga händer under hela processen. Vi kommer anlita EMK Marketing igen.</blockquote>
+      <figcaption><img src="images/web/av/anders-eliasson.jpg" alt="" loading="lazy" width="48" height="48"><span><b>Anders Eliasson</b>Eliasson &amp; Partners</span></figcaption></figure>
     <figure class="rc"><span class="qm" aria-hidden="true">&ldquo;</span><blockquote>Vi anlitade EMK Marketing och är mycket nöjda med deras arbete. De visade upp en bred kompetens och innovativt tänkande.</blockquote>
       <figcaption><img src="images/web/av/monika-lykvist.jpg" alt="" loading="lazy" width="48" height="48"><span><b>Monika Lykvist</b>We Travel Group AB</span></figcaption></figure>
     <figure class="rc"><span class="qm" aria-hidden="true">&ldquo;</span><blockquote>Ett verkligt lyft i sociala medier. EMK har varit lyhörda, proffsiga och enkla att kommunicera med. Jag kan varmt rekommendera dem!</blockquote>
@@ -131,5 +138,17 @@ body::before{content:"";position:absolute;inset:0 0 auto 0;height:1000px;z-index
 </footer>
 <script>document.getElementById('emk-year').textContent=new Date().getFullYear();
 (function(){var n=document.querySelector('.emk-topnav');if(!n)return;function on(){n.classList.toggle('is-scrolled',window.scrollY>40);}on();window.addEventListener('scroll',on,{passive:true});})();</script>
+<script>
+(function(){
+  var LIMIT=190;
+  document.querySelectorAll('.rc blockquote').forEach(function(q){
+    if(q.textContent.length<=LIMIT||q.dataset.fold)return;
+    q.dataset.fold='1'; q.classList.add('is-folded');
+    var b=document.createElement('button'); b.type='button'; b.className='emk-fold'; b.textContent='Läs mer'; b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',function(e){e.stopPropagation();var open=q.classList.toggle('is-folded')===false;b.textContent=open?'Visa mindre':'Läs mer';b.setAttribute('aria-expanded',open?'true':'false');});
+    q.insertAdjacentElement('afterend',b);
+  });
+})();
+</script>
 </body>
 </html>
