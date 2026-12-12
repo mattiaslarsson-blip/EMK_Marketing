@@ -1471,7 +1471,12 @@
     else if (idx >= 2 * N) { idx -= N; place(false); }
   });
   all.forEach(function(c, j){ c.addEventListener('click', function(){
-    if (!mobile.matches && c.classList.contains('is-peek')) go(j < idx ? idx - 1 : idx + 1);
+    if (mobile.matches) {   /* mobil: tryck på kortet som tittar fram i kanten = bläddra dit */
+      var left = c.offsetLeft - 16;
+      if (Math.abs(left - grid.scrollLeft) > 24) grid.scrollTo({ left: left, behavior: 'smooth' });
+      return;
+    }
+    if (c.classList.contains('is-peek')) go(j < idx ? idx - 1 : idx + 1);
   }); });
   var x0 = null;
   grid.addEventListener('pointerdown', function(e){ if (mobile.matches) return; x0 = e.clientX; grid.classList.add('is-dragging'); });
