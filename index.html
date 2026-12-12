@@ -938,6 +938,15 @@
       #emk-lp .emk-boka { padding:48px 0; }
       #emk-lp .emk-footer { margin-top:0; }
       #emk-lp .emk-fold { margin:-8px 0 0; }
+      /* Meny på mobil: som före glasmenyn – list kant till kant, genomskinlig högst upp, mörk när man scrollar */
+      #emk-lp .emk-nav, #emk-lp .emk-nav.is-scrolled { top:0; left:0; right:0; max-width:none; margin:0; height:64px;
+        padding:0 5%; border-radius:0; background:transparent;
+        -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
+      #emk-lp .emk-nav.is-scrolled { background:rgba(17,17,17,.78);
+        -webkit-backdrop-filter:blur(18px) saturate(1.3); backdrop-filter:blur(18px) saturate(1.3);
+        box-shadow:0 1px 0 rgba(245,241,232,.08), 0 18px 40px -24px rgba(0,0,0,.9); }
+      #emk-lp .emk-nav__logo img { height:32px; }
+      #emk-lp .emk-nav.is-scrolled .emk-nav__logo img { height:28px; }
     }
   </style>
 
