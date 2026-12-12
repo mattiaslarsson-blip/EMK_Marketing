@@ -922,6 +922,23 @@
     #emk-lp .emk-res__av { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; display: block;
       box-shadow: 0 0 0 2px #181715, 0 0 0 3px rgba(223,164,56,.55); }
     #emk-lp .emk-res__av--ini { display: grid; place-items: center; background: #24221e; color: #DFA438; font-weight: 800; font-size: 18px; letter-spacing: .02em; }
+
+    /* ── MOBIL: enhetlig luft mellan texter och sektioner (8-punktssystem) ──
+       Regel: 48px över + 48px under varje sektion = 96px mellan blocken.
+       Rubrik → ingress 16px, ingress → knapp 24px. */
+    @media (max-width:767px){
+      #emk-lp .emk-hero-content h1 { margin-bottom:16px; }
+      #emk-lp .emk-lede { margin:0 auto 24px; }
+      #emk-lp .emk-ex { padding:64px 0 48px; }
+      #emk-lp .emk-res { padding:0 0 48px; }
+      #emk-lp .emk-res__title { padding-top:48px; }
+      #emk-lp .emk-tl { padding:48px 0; }
+      #emk-lp .emk-stats { padding:48px 0; margin-bottom:0; }
+      #emk-lp .emk-faq { padding:64px 0 48px; }
+      #emk-lp .emk-boka { padding:48px 0; }
+      #emk-lp .emk-footer { margin-top:0; }
+      #emk-lp .emk-fold { margin:-8px 0 0; }
+    }
   </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://emkmarketing.se/#org", "name": "EMK Marketing", "legalName": "Mattias Larsson Brands AB", "description": "Filmproduktion i Stockholm. Företagsfilm, annonsfilm och film för sociala medier till fast månadspris.", "url": "https://emkmarketing.se/", "logo": "https://emkmarketing.se/EMK_LOGO.png", "image": "https://emkmarketing.se/images/web/og.jpg", "email": "info@emkmarketing.se", "address": {"@type": "PostalAddress", "streetAddress": "Läggestavägen 34", "postalCode": "124 31", "addressLocality": "Stockholm", "addressCountry": "SE"}, "areaServed": {"@type": "Country", "name": "Sverige"}, "priceRange": "24 500–49 900 kr/mån", "sameAs": ["https://www.instagram.com/emk.marketing/"], "knowsAbout": ["Företagsfilm", "Annonsfilm", "Film för sociala medier", "Filmproduktion"]}</script>
