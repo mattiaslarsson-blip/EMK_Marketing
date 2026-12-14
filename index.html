@@ -922,7 +922,10 @@
     #emk-lp .emk-kar__cap b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#F5F1E8}
     #emk-lp .emk-kar__cap span{font-size:14px;font-weight:600;color:#F5F1E8;margin-top:8px}
     #emk-lp .emk-kar__step{display:flex;flex-direction:column;justify-content:flex-start}
-    #emk-lp .emk-kar__step img{display:block;width:100%;height:224px;object-fit:cover;flex:none}
+    #emk-lp .emk-kar__step img{position:absolute;left:0;top:0;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,transparent 100%)}
+    #emk-lp .emk-kar__step::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.78) 28%,rgba(17,17,17,.78) 100%)}
+    #emk-lp .emk-kar__step .emk-kar__tx{position:relative;z-index:1}
+    #emk-lp .emk-kar__step p{color:#F5F1E8}
     #emk-lp .emk-kar__tx{padding:32px 24px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
     #emk-lp .emk-kar__step h3{font-size:26px;line-height:1.12;margin-bottom:24px}
     #emk-lp .emk-kar__card h3{font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.03em;color:#F5F1E8;margin:0 0 8px}
@@ -974,7 +977,6 @@
       #emk-lp .emk-kar__head h2{font-size:30px;margin-bottom:32px}
       #emk-lp .emk-kar__row{gap:16px;padding:0 16px;scroll-padding-left:16px}
       #emk-lp .emk-kar .emk-kar__card{width:264px;height:464px}
-      #emk-lp .emk-kar__step img{height:192px}
       #emk-lp .emk-kar__arr{top:184px}
       #emk-lp .emk-kar__arr--prev{left:8px}
       #emk-lp .emk-kar__arr--next{right:8px}
@@ -1274,15 +1276,19 @@
         <span class="emk-kar__cap"><b>Se filmen</b><span>Tryck för att spela • 40 sek</span></span>
       </button>
       <article class="emk-kar__card emk-kar__step">
+        <img src="images/web/kar-intakter.jpg" alt="" loading="lazy" decoding="async">
         <div class="emk-kar__tx"><h3>Ni tappar intäkter</h3><p>Era kunder ser konkurrenternas filmer i annonser, på hemsidor och i sociala medier. Syns ni inte där blir ni bortvalda, och affärerna går till någon annan.</p></div>
       </article>
       <article class="emk-kar__card emk-kar__step">
+        <img src="images/web/kar-skoter.jpg" alt="" loading="lazy" decoding="async">
         <div class="emk-kar__tx"><h3>Vi sköter allt</h3><p>Vi tar hand om allt från idé och inspelning till färdig film varje månad, så att ni kan fokusera på verksamheten.</p></div>
       </article>
       <article class="emk-kar__card emk-kar__step">
+        <img src="images/web/kar-effekt.jpg" alt="" loading="lazy" decoding="async">
         <div class="emk-kar__tx"><h3>Bevisad effekt</h3><p>Våra filmer har gett över 15 miljoner organiska visningar, och i ett kundcase blev 37&nbsp;000&nbsp;kr i annonser 905&nbsp;000&nbsp;kr i försäljning.</p></div>
       </article>
       <article class="emk-kar__card emk-kar__step">
+        <img src="images/web/kar-villkor.jpg" alt="" loading="lazy" decoding="async">
         <div class="emk-kar__tx"><h3>Tydliga villkor</h3><p>Det kostar från 24&nbsp;500&nbsp;kr i månaden och ni får färdig film inom 3 veckor. Avtalet löper i 3 månader och har sedan 1 månads uppsägning.</p></div>
       </article>
       <article class="emk-kar__card emk-kar__cta">
