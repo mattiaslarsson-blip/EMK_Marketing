@@ -905,6 +905,24 @@
     #emk-lp .emk-hero-content .emk-cta-sub { display:block; margin-top:16px; font-size:14px; color:var(--muted-2); }
     #emk-lp .emk-ex__tags { flex-wrap:wrap !important; gap:8px !important; }
     #emk-lp #emk-cta-top { background:var(--gold); color:#111111; box-shadow:none; }
+    /* ===== Roterande bevisrad under hero-knapparna ===== */
+    #emk-lp .emk-hp { position:relative; height:24px; margin-top:24px; overflow:hidden; }
+    #emk-lp .emk-hp__item { position:absolute; inset:0; margin:0; display:flex; align-items:center; gap:8px; white-space:nowrap;
+      font-size:16px; font-weight:500; line-height:24px; color:rgba(242,238,228,.86); text-shadow:0 1px 14px rgba(0,0,0,.6);
+      opacity:0; transform:translateX(48px); transition:opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1); }
+    #emk-lp .emk-hp__item.is-on { opacity:1; transform:translateX(0); }
+    #emk-lp .emk-hp__item.is-out { opacity:0; transform:translateX(-48px); transition:opacity .3s ease, transform .35s ease-in; }
+    #emk-lp .emk-hp__item b { font-weight:800; color:var(--cream); }
+    #emk-lp .emk-hp__item i { font-style:normal; font-size:14px; font-weight:600; color:var(--gold); }
+    #emk-lp .emk-hp__stars { display:inline-flex; gap:2px; }
+    #emk-lp .emk-hp__stars svg { width:16px; height:16px; fill:var(--gold); }
+    @media (max-width:768px){
+      #emk-lp .emk-hp { height:48px; margin-top:24px; }
+      #emk-lp .emk-hp__item { justify-content:center; flex-wrap:wrap; column-gap:8px; row-gap:0; white-space:normal; text-align:center; align-content:center; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      #emk-lp .emk-hp__item, #emk-lp .emk-hp__item.is-out { transform:none; transition:opacity .2s linear; }
+    }
     #emk-lp #emk-cta-top:hover { background:#ecb44b; color:#111111; box-shadow:none; }
     @media (max-width:768px){ #emk-lp .emk-hero-content .emk-btn { font-size:16px; padding:0 24px !important; } }
   
@@ -1003,7 +1021,16 @@
         <h1>Film varje månad.<br> <em>Utan krångel.</em></h1>
         <p class="emk-lede">Vi spelar in, klipper och levererar nya filmer till er varje månad till fast pris. Ni fokuserar på verksamheten och vi sköter hela filmproduktionen.</p>
         <div class="emk-ctas">
-          <a class="emk-btn emk-btn--gold-hero" id="emk-cta-top" href="/kontakt">Kontakta oss <span class="emk-arr">→</span></a>
+          <a class="emk-btn emk-btn--gold-hero" id="emk-cta-top" href="/kontakt">Boka möte <span class="emk-arr">→</span></a>
+          <a class="emk-btn" href="/portfolio">Se vad vi gör <span class="emk-arr">→</span></a>
+        </div>
+        <div class="emk-hp" id="emk-hp" role="group" aria-label="Det här säger kunderna och siffrorna">
+          <p class="emk-hp__item is-on"><span class="emk-hp__stars" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span><b>5 av 5</b> från 34 kunder</span></p>
+          <p class="emk-hp__item"><span><b>15 miljoner+</b> visningar åt våra kunder</span></p>
+          <p class="emk-hp__item"><span>”Vi kommer anlita EMK Marketing igen.”</span> <i>Anders Eliasson</i></p>
+          <p class="emk-hp__item"><span>Filmade <b>Nobelefterfesten 2026</b></span></p>
+          <p class="emk-hp__item"><span>”Arbetet har varit väldigt lyckosamt.”</span> <i>Håkan Svanberg, Fjällfrid</i></p>
+          <p class="emk-hp__item"><span><b>12+ år</b> av filmredigering</span></p>
         </div>
       </div>
 
@@ -1705,6 +1732,20 @@
     b.addEventListener('click',function(e){e.stopPropagation();var open=q.classList.toggle('is-folded')===false;b.textContent=open?'Visa mindre':'Läs mer';b.setAttribute('aria-expanded',open?'true':'false');});
     q.insertAdjacentElement('afterend',b);
   });
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('emk-hp'); if(!box) return;
+  var items=box.querySelectorAll('.emk-hp__item'); if(items.length<2) return;
+  var i=0;
+  setInterval(function(){
+    if(document.hidden) return;
+    var cur=items[i]; i=(i+1)%items.length; var next=items[i];
+    cur.classList.remove('is-on'); cur.classList.add('is-out');
+    next.classList.remove('is-out'); next.classList.add('is-on');
+    setTimeout(function(){ cur.classList.remove('is-out'); }, 600);
+  }, 3200);
 })();
 </script>
 </body>
