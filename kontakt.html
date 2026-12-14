@@ -35,7 +35,7 @@ h1,h2,h3{font-family:'DM Sans',sans-serif;line-height:1.15;letter-spacing:-.02em
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
-.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.kicker::before{content:none}
 .btn{display:inline-block;font-family:'DM Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 26px;border-radius:10px;border:0;cursor:pointer;transition:.2s;text-align:center}
 .btn-gold{background:var(--gold);color:var(--bg)}
 .btn-gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -311,11 +311,11 @@ label .req{color:#908C80}
         <label for="budget">Ungefärlig årsbudget för film? <span class="req">*</span></label>
         <select id="budget" name="Årsbudget" required>
           <option value="" disabled selected>Välj det som passar bäst</option>
+          <option>Inget</option>
           <option>Under 50 000 kr</option>
-          <option>50 000 – 150 000 kr</option>
-          <option>150 000 – 300 000 kr</option>
-          <option>Över 300 000 kr</option>
-          <option>Vet inte än</option>
+          <option>50 000–150 000 kr</option>
+          <option>150 000–500 000 kr</option>
+          <option>Över 500 000 kr</option>
         </select>
       </div>
 
@@ -323,11 +323,13 @@ label .req{color:#908C80}
         <label for="mal">Vad vill ni uppnå främst? <span class="req">*</span></label>
         <select id="mal" name="Mål" required>
           <option value="" disabled selected>Välj det som passar bäst</option>
-          <option>Fler kunder</option>
-          <option>Mer synlighet</option>
-          <option>Starkare förtroende för varumärket</option>
-          <option>Löpande innehåll till sociala medier</option>
-          <option>Annat</option>
+          <option>Ge oss fler kunder</option>
+          <option>Göra oss mer synliga</option>
+          <option>Bygga förtroende för varumärket</option>
+          <option>Förklara vad vi gör</option>
+          <option>Ge oss innehåll till sociala medier</option>
+          <option>Hjälpa oss att rekrytera</option>
+          <option>Lansera något nytt</option>
         </select>
       </div>
 
