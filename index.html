@@ -920,6 +920,12 @@
       #emk-lp .emk-hp { height:48px; margin-top:24px; }
       #emk-lp .emk-hp__item { justify-content:center; flex-wrap:wrap; column-gap:8px; row-gap:0; white-space:normal; text-align:center; align-content:center; }
     }
+    @media (max-width:768px){
+      #emk-lp .emk-hero-content .emk-ctas { flex-direction:row; flex-wrap:nowrap; gap:16px; }
+      #emk-lp .emk-hero-content .emk-ctas .emk-btn { flex:1 1 0; width:auto; min-width:0; padding:0 8px !important; font-size:16px; white-space:nowrap; }
+      #emk-lp .emk-hero-content #emk-cta-top { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px rgba(245,241,232,.35); }
+      #emk-lp .emk-hero-content #emk-cta-top:hover { background:rgba(223,164,56,.08); color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--gold); }
+    }
     @media (prefers-reduced-motion: reduce){
       #emk-lp .emk-hp__item, #emk-lp .emk-hp__item.is-out { transform:none; transition:opacity .2s linear; }
     }
