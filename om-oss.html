@@ -204,6 +204,43 @@ body { margin:0; background:#111111; }
 #emk-lp .emk-btn { background:var(--gold); color:#111; border-radius:999px; padding:16px 32px; box-shadow:0 12px 30px -10px rgba(223,164,56,.55); }
 #emk-lp .emk-btn:hover { background:#E9B654; }
 @media (max-width:767px){ #emk-lp .emk-member__role { font-size:13px; } #emk-lp .emk-om-about__body p { font-size:17px; } }
+
+/* ===== Ny layout dec 2026: teamet först, en färg i rubriker, mjuka hörn ===== */
+#emk-lp .om-head { padding:160px 0 48px; }
+#emk-lp .om-head h1 { margin:0; font-size:clamp(40px,6vw,72px); font-weight:800; line-height:1.04; letter-spacing:-.04em; color:#F5F1E8; }
+#emk-lp .om-head p { margin:24px 0 0; max-width:640px; font-size:18px; line-height:1.6; color:#D6D1C4; }
+#emk-lp .om-team { padding:0 0 96px; }
+#emk-lp .om-team h2, #emk-lp .om-cta h2 { margin:0 0 32px; font-size:clamp(28px,3.6vw,40px); font-weight:800; line-height:1.1; letter-spacing:-.03em; color:#F5F1E8; }
+#emk-lp .om-team .emk-team-grid { gap:24px; }
+#emk-lp .om-team .emk-member { border-radius:24px; }
+#emk-lp .om-team .emk-member__info { left:24px; right:24px; bottom:24px; }
+#emk-lp .om-team .emk-member__role { font-size:14px; font-weight:500; letter-spacing:0; text-transform:none; color:#D6D1C4; }
+#emk-lp .om-text { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:48px; align-items:start; padding:64px 0; border-top:1px solid rgba(245,241,232,.12); border-bottom:1px solid rgba(245,241,232,.12); }
+#emk-lp .om-text__big { margin:0; font-size:clamp(20px,2.4vw,28px); font-weight:500; line-height:1.4; letter-spacing:-.02em; color:#F5F1E8; }
+#emk-lp .om-text__body p { margin:0; font-size:16px; line-height:1.6; color:#D6D1C4; }
+#emk-lp .om-text__body p + p { margin-top:16px; }
+#emk-lp .om-cta { display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; padding:96px 0 48px; }
+#emk-lp .om-cta h2 { margin:0; }
+#emk-lp .om-btn { display:inline-flex; align-items:center; justify-content:center; height:56px; padding:0 32px; border-radius:12px; background:#DFA438; color:#111111; font-family:'DM Sans',sans-serif; font-weight:700; font-size:16px; letter-spacing:.03em; text-decoration:none; }
+#emk-lp .om-btn:hover { background:#ecb44b; }
+#emk-lp .om-btn:focus-visible { outline:2px solid #DFA438; outline-offset:3px; }
+#emk-lp .emk-wrap > .emk-join-row { margin:0 0 64px; }
+@media (max-width:768px){
+  #emk-lp .om-head { padding:112px 0 32px; }
+  #emk-lp .om-head p { font-size:16px; margin-top:16px; }
+  #emk-lp .om-team { padding-bottom:64px; }
+  #emk-lp .om-team h2, #emk-lp .om-cta h2 { font-size:28px; margin-bottom:24px; }
+  #emk-lp .om-team .emk-team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  #emk-lp .om-team .emk-member { border-radius:16px; }
+  #emk-lp .om-team .emk-member::before { padding-top:150%; }
+  #emk-lp .om-team .emk-member__info { left:16px; right:16px; bottom:16px; }
+  #emk-lp .om-team .emk-member__role { font-size:13px; margin-top:0; }
+  #emk-lp .om-text { grid-template-columns:minmax(0,1fr); gap:24px; padding:48px 0; }
+  #emk-lp .om-cta { flex-direction:column; align-items:flex-start; gap:24px; padding:64px 0 32px; }
+  #emk-lp .om-cta h2 { margin:0; }
+  #emk-lp .om-btn { width:100%; box-sizing:border-box; }
+  #emk-lp .emk-wrap > .emk-join-row { margin-bottom:48px; }
+}
 </style>
 <script src="emk-tracking.js"></script>
 </head>
@@ -222,40 +259,15 @@ body { margin:0; background:#111111; }
 </div>
 <div id="emk-lp">
 
-  <!-- HERO MED BILD (kant-till-kant, nav över) -->
-  <header class="emk-om-hero">
-    <!-- OM-OSS-BAKGRUND: byt src till önskad bild (liggande, gärna team/miljö) -->
-    <div class="emk-om-hero__bg"><img src="images/web/kontakt-pexels.jpg" alt="" aria-hidden="true"></div>
-    <div class="emk-om-hero__inner">
-      <h1>Om <em>oss.</em></h1>
-    </div>
-  </header>
-
   <div class="emk-wrap">
 
-    <!-- 2. VÅR VISION -->
-    <section class="emk-om-vision">
-      <h4>Vår vision</h4>
-      <p>Vi utmanar ständigt oss själva att hitta de smartaste lösningarna för våra kunder. Vårt mindset är enkelt: varje film ska bli bättre än den förra.</p>
-    </section>
+    <header class="om-head">
+      <h1>Om oss.</h1>
+      <p>EMK Marketing är en filmproduktion i Stockholm. Vi tar fram företagsfilm, annonsfilm och film för sociala medier till ett fast pris i månaden.</p>
+    </header>
 
-    <!-- 3. OM EMK -->
-    <section class="emk-om-about">
-      <h4>EMK Marketing</h4>
-      <div class="emk-om-about__body">
-        <p>EMK Marketing är en filmproduktion i Stockholm. Vi tar fram företagsfilm, annonsfilm och film för sociala medier till ett fast pris i månaden.</p>
-        <p>Vi sköter allt från idé och manus till inspelning och klippning. Bakom varje film finns vår erfarenhet, vårt hantverk och vår ambition att göra varje kunds film bättre.</p>
-        <p>Vi utgår från Stockholm och arbetar med kunder i hela Sverige.</p>
-        <p>Vill du veta mer om hur vi jobbar är du varmt välkommen att höra av dig.</p>
-      </div>
-    </section>
-
-    <!-- 3. TEAMET (byt img-src till riktiga foton, gärna 9:16) -->
-    <section class="emk-om-team">
-      <div class="emk-om-team__head">
-        <div class="emk-kicker"><span>Teamet</span></div>
-        <h2>Teamet bakom <em>kameran.</em></h2>
-      </div>
+    <section class="om-team" aria-labelledby="om-team-rubrik">
+      <h2 id="om-team-rubrik">Teamet bakom kameran.</h2>
       <div class="emk-team-grid">
         <div class="emk-member">
           <img src="images/foto/portratt/Mattias_bild.jpg" alt="Mattias Larsson">
@@ -286,17 +298,25 @@ body { margin:0; background:#111111; }
           </div>
         </div>
       </div>
-      <a class="emk-join-row" href="mailto:info@emkmarketing.se?subject=Jag%20vill%20jobba%20med%20EMK">
-        <span class="emk-join-row__txt"><b>Nästa stjärna?</b> Kontakta oss idag.</span>
-        <span class="emk-join-row__cta">Hör av dig →</span>
-      </a>
     </section>
 
-    <!-- 4. SLUT-CTA -->
-    <section class="emk-om-cta">
-      <h3>Nyfiken på vad film <em>kan göra för er?</em></h3>
-      <a class="emk-btn" href="/kontakt.html">Boka 15 min samtal <span class="emk-arr">→</span></a>
+    <section class="om-text">
+      <p class="om-text__big">Vi utmanar ständigt oss själva att hitta de smartaste lösningarna för våra kunder. Vårt mindset är enkelt: varje film ska bli bättre än den förra.</p>
+      <div class="om-text__body">
+        <p>Vi sköter allt från idé och manus till inspelning och klippning. Bakom varje film finns vår erfarenhet, vårt hantverk och vår ambition att göra varje kunds film bättre.</p>
+        <p>Vi utgår från Stockholm och arbetar med kunder i hela Sverige.</p>
+      </div>
     </section>
+
+    <section class="om-cta">
+      <h2>Nyfiken på vad film kan göra för er?</h2>
+      <a class="om-btn" href="/kontakt">Boka möte</a>
+    </section>
+
+    <a class="emk-join-row" href="mailto:info@emkmarketing.se?subject=Jag%20vill%20jobba%20med%20EMK">
+      <span class="emk-join-row__txt"><b>Nästa stjärna?</b> Kontakta oss idag.</span>
+      <span class="emk-join-row__cta">Hör av dig →</span>
+    </a>
 
     <!-- FOOTER (minimal) -->
     <footer class="emk-footer">
