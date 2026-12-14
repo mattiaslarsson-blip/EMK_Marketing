@@ -178,6 +178,49 @@ input,select,textarea{background-color:rgba(17,17,17,.7);border-radius:14px;padd
   .promise{padding:24px}
 }
 </style>
+<style>/* Kontakt: som startsidan – ingen gradient, vita rubriker */
+body::before{content:none!important}
+.info h1 em,.popup h3 em,.formcard h2 span{color:#F5F1E8!important}
+.formcard{background:#1C1B18;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.btn-gold{box-shadow:none}
+.mini-rev span{color:#BDB8AB}
+.mini-rev,.promise{background:#1C1B18!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+.mini-rev img{box-shadow:none}
+.shot,.shot img{border-radius:24px}
+.formcard{border-radius:24px}
+input,select,textarea{background-color:#111111;border-color:rgba(245,241,232,.1)}
+.info h1{font-weight:800;letter-spacing:-.03em}
+@media (min-width:901px){.contact{grid-template-areas:"info form" "side form" "side rev"}}
+.k-rev{grid-area:rev;margin:0;padding:24px 32px;border-radius:24px;background:#1C1B18}
+.k-rev__top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.k-rev__top img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.k-rev figcaption{flex:1;min-width:0}
+.k-rev figcaption b{display:block;font-size:16px;color:#F5F1E8}
+.k-rev figcaption span{display:block;font-size:14px;color:#BDB8AB}
+.k-rev__stars{color:#DFA438;font-size:16px;letter-spacing:2px;white-space:nowrap}
+.k-rev blockquote{margin:0;font-size:16px;line-height:1.6;color:#D9D3C6}
+@media (max-width:900px){.contact{grid-template-areas:"info" "form" "rev" "side"}.k-rev{padding:24px}.k-rev__top{flex-wrap:wrap}}
+/* Formulär i samma stil som frågerutan på startsidan: rader med linjer, genomskinliga knappar */
+.formcard{padding:56px}
+.formcard h2{font-size:clamp(28px,2.6vw,36px);font-weight:700;letter-spacing:-.03em;margin-bottom:12px}
+.formcard .sub{font-size:18px;color:#D9D3C6;margin-bottom:32px}
+.formcard .field{margin:0;padding:24px 0 0;border-top:1px solid rgba(245,241,232,.14)}
+.formcard .row{gap:32px;margin:0}
+.formcard label{font-size:15px;font-weight:500;color:#BDB8AB;margin-bottom:0}
+.formcard input,.formcard select,.formcard textarea{background-color:transparent;border:0;border-radius:0;padding:8px 0 24px;font-size:20px;color:#F5F1E8}
+.formcard select{background-position:right 0 top 14px;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23908C80' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.formcard select option{background:#1C1B18;color:#F5F1E8}
+.formcard textarea{resize:vertical;min-height:88px}
+.formcard input:focus,.formcard select:focus,.formcard textarea:focus{box-shadow:0 1px 0 0 #DFA438}
+.formcard form{border-bottom:0}
+.formcard .btn,.popup .btn-gold{height:56px;padding:0 32px;margin-top:8px;border-radius:999px;background:transparent;color:#F5F1E8;box-shadow:inset 0 0 0 1.5px rgba(245,241,232,.35);font-size:18px;font-weight:700;filter:none;transform:none}
+.formcard .btn:hover,.popup .btn-gold:hover{background:rgba(223,164,56,.08);box-shadow:inset 0 0 0 1.5px #DFA438;filter:none;transform:none}
+.formcard select:invalid{color:rgba(242,238,228,.4)}
+.formcard select:valid{color:#F5F1E8!important}
+.formcard form > .field:last-of-type{border-bottom:1px solid rgba(245,241,232,.14);margin-bottom:32px}
+label .req{color:#908C80}
+@media (max-width:768px){.formcard{padding:32px 24px}.formcard input,.formcard select,.formcard textarea{font-size:18px}.formcard .row{gap:0}}
+</style>
 <link rel="stylesheet" href="/emk-chrome.css">
 </head>
 <body>
@@ -204,8 +247,8 @@ input,select,textarea{background-color:rgba(17,17,17,.7);border-radius:14px;padd
 <main class="wrap contact">
   <!-- INFO -->
   <div class="info">
-    <h1>Låt oss göra film <em>till er.</em></h1>
-    <p class="lead">Berätta kort om ert behov så återkommer vi med ett förslag på paket och vilka filmer som ger mest effekt först.</p>
+    <h1>Låt oss sköta er filmproduktion.</h1>
+    <p class="lead">Berätta kort om er verksamhet och era affärsmål. Vi återkommer med en rekommendation på månadsupplägg och vilka filmer som ger störst effekt först.</p>
   </div>
 
   <div class="side">
@@ -226,8 +269,8 @@ input,select,textarea{background-color:rgba(17,17,17,.7);border-radius:14px;padd
 
   <!-- FORM -->
   <div class="formcard" id="form">
-    <h2>Vill du veta mer? <span style="color:var(--gold)">Svar inom 12 h</span></h2>
-    <p class="sub">Inga säljsamtal i onödan. Vi svarar bara på det ni frågar om.</p>
+    <h2>Vill ni veta mer? Svar inom 12&nbsp;h</h2>
+    <p class="sub">Fyll i formuläret så tar vi fram en första bedömning och föreslår ett upplägg.</p>
 
     <!-- Formuläret skickas via FormSubmit till info@emkmarketing.se (se instruktioner) -->
     <form action="https://formsubmit.co/info@emkmarketing.se" method="POST">
@@ -239,7 +282,7 @@ input,select,textarea{background-color:rgba(17,17,17,.7);border-radius:14px;padd
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
       <div class="field">
-        <label for="email">Företagsmail <span class="req">*</span></label>
+        <label for="email">Företagsmejl <span class="req">*</span></label>
         <input id="email" type="email" name="Företagsmail" placeholder="namn@foretaget.se" required>
       </div>
 
@@ -277,12 +320,14 @@ input,select,textarea{background-color:rgba(17,17,17,.7);border-radius:14px;padd
       </div>
 
       <div class="field">
-        <label for="mal">Vad behöver ni främst? <span class="req">*</span></label>
-        <select id="mal" name="Behov" required>
+        <label for="mal">Vad vill ni uppnå främst? <span class="req">*</span></label>
+        <select id="mal" name="Mål" required>
           <option value="" disabled selected>Välj det som passar bäst</option>
-          <option>Löpande film varje månad</option>
-          <option>Film till annonser som ska sälja</option>
-          <option>En enstaka film</option>
+          <option>Fler kunder</option>
+          <option>Mer synlighet</option>
+          <option>Starkare förtroende för varumärket</option>
+          <option>Löpande innehåll till sociala medier</option>
+          <option>Annat</option>
         </select>
       </div>
 
@@ -292,9 +337,19 @@ input,select,textarea{background-color:rgba(17,17,17,.7);border-radius:14px;padd
       </div>
 
       <button type="submit" class="btn btn-gold">Kontakta mig →</button>
-      <p class="small">Vi delar aldrig dina uppgifter.</p>
+      <p class="small">Vi delar aldrig era uppgifter.</p>
     </form>
   </div>
+
+  <figure class="k-rev" aria-label="Omdöme från kund">
+    <div class="k-rev__top">
+      <img src="images/web/av/hakan-svanberg.jpg" alt="" width="48" height="48" loading="lazy">
+      <figcaption><b>Håkan Svanberg</b><span>Fjällfrid – Svanberg &amp; Co Invest AB</span></figcaption>
+      <span class="k-rev__stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span>
+    </div>
+    <blockquote>”EMK Marketing har jobbat med Fjällfrid för att öka beläggningen i anläggningen under några år. Arbetet har varit väldigt lyckosamt och EMK Marketing har varit snabba och genomfört bra kampanjer för oss. Vi kan verkligen rekommendera EMK Marketing som en bra effektiv partner när det gäller marknadsföring.”</blockquote>
+  </figure>
+
 </main>
 
 <footer class="emkx-footer">
