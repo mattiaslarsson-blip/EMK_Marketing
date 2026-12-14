@@ -860,20 +860,27 @@ main .glass::before,main .glass::after{display:none!important}
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Företagsfilm till fast månadspris", "serviceType": "Filmproduktion", "provider": {"@type": "ProfessionalService", "@id": "https://emkmarketing.se/#org", "name": "EMK Marketing", "url": "https://emkmarketing.se/"}, "areaServed": {"@type": "Country", "name": "Sverige"}, "url": "https://emkmarketing.se/priser", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Filmpaket", "itemListElement": [{"@type": "Offer", "name": "Scen", "description": "1–4 filmer i månaden, 1 inspelningsdag, bas grafik", "price": "24500", "priceCurrency": "SEK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "24500", "priceCurrency": "SEK", "unitText": "månad", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Regi", "description": "1–5 filmer i månaden, 1 inspelningsdag, utökad grafik och animation", "price": "36900", "priceCurrency": "SEK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "36900", "priceCurrency": "SEK", "unitText": "månad", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Premiär", "description": "1–6 filmer i månaden, avancerad grafik, regi, extra crew och drönare", "price": "49900", "priceCurrency": "SEK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49900", "priceCurrency": "SEK", "unitText": "månad", "valueAddedTaxIncluded": false}}]}}</script>
+<link rel="stylesheet" href="/emk-chrome.css">
 </head>
 <body>
 
-<div class="emk-topnav">
-  <nav class="emk-nav">
-    <a href="/" class="emk-nav__logo"><img src="images/logos/emk-logo-gold.svg" alt="EMK Marketing"></a>
-    <div class="emk-nav__links">
-      <a href="/process">Så funkar det</a>
-      <a href="/priser" class="is-active">Priser</a>
-      <a href="/portfolio">Portfolio</a>
-      <a href="/om-oss">Om oss</a>
-    </div>
-    <a class="emk-nav__cta emk-nav__cta--side" href="/kontakt">Boka möte</a>
-  </nav>
+<nav class="emkx-nav" aria-label="Huvudmeny">
+  <a href="/" class="emkx-nav__logo"><img src="/images/logos/emk-logo-gold.svg" alt="EMK Marketing"></a>
+  <div class="emkx-nav__links">
+    <a href="/process">Så funkar det</a>
+    <a href="/priser" class="is-active">Priser</a>
+    <a href="/portfolio">Portfolio</a>
+    <a href="/om-oss">Om oss</a>
+  </div>
+  <a class="emkx-nav__cta" href="/kontakt">Boka möte</a>
+  <button class="emkx-nav__burger" type="button" aria-label="Öppna meny" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="emkx-mm" aria-hidden="true">
+  <a href="/process">Så funkar det</a>
+  <a href="/priser">Priser</a>
+  <a href="/portfolio">Portfolio</a>
+  <a href="/om-oss">Om oss</a>
+  <a class="emkx-mm__cta" href="/kontakt">Boka möte</a>
 </div>
 
 <main>
@@ -911,13 +918,13 @@ main .glass::before,main .glass::after{display:none!important}
   </div>
   <div class="plans" id="plans" role="tabpanel" aria-labelledby="tab-varumarke" aria-live="polite"></div>
 
-  <p class="vat vat--note" id="pk-note">Antalet filmer beror på hur långa och avancerade de är. Ju högre paket, desto mer tid och produktion läggs på varje film.</p>
+  <p class="vat vat--note" id="pk-note">Antalet filmer beror på hur långa och avancerade de är. Ju större paket, desto mer tid och produktionsvärde kan vi lägga på varje film.</p>
   <p class="vat">Alla priser är exkl. moms. Fast pris varje månad.</p>
   <div class="pr-rev"><div class="emk-rev" id="emk-rev-p2" aria-label="Omdömen från kunder"></div></div>
   <div class="trust">
-    <div class="trust__g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Nöjd-garanti</b><span>Inte nöjda med första leveransen? Vi gör om den utan extra kostnad.</span></div></div>
+    <div class="trust__g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Nöjdhetsgaranti</b><span>Inte nöjda med första leveransen? Vi gör om den utan extra kostnad.</span></div></div>
     <ul class="trust__l">
-      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>3 månaders start</b>Därefter 1 månads uppsägning</span></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>3 månaders start</b>Därefter 1 månads uppsägningstid</span></li>
       <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span><b>Ni äger allt material</b>Använd filmerna fritt, överallt</span></li>
       <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Inspelning i Stockholm</b>Ingår i alla paket</span></li>
     </ul>
@@ -927,7 +934,7 @@ main .glass::before,main .glass::after{display:none!important}
 <section class="sec team" aria-labelledby="team-rubrik">
   <div class="team__wrap">
   <div class="team__grid"><figure class="team__p"><img src="images/web/team-mattias.jpg" alt="Mattias Larsson" loading="lazy"><figcaption><b>Mattias Larsson</b><span>Grundare</span></figcaption></figure><figure class="team__p"><img src="images/web/team-frida.jpg" alt="Frida Jutgård" loading="lazy"><figcaption><b>Frida Jutgård</b><span>Content Producer</span></figcaption></figure><figure class="team__p"><img src="images/web/team-ella.jpg" alt="Ella Pertoft" loading="lazy"><figcaption><b>Ella Pertoft</b><span>Creative Designer</span></figcaption></figure><figure class="team__p"><img src="images/web/team-charlie.jpg" alt="Charlie Signer" loading="lazy"><figcaption><b>Charlie Signer</b><span>Annonser &amp; webb</span></figcaption></figure></div>
-  <div class="shead"><h2 id="team-rubrik">Teamet ni <em>jobbar med.</em></h2><p>Samma ansikten varje månad. Vi lär känna er verksamhet och blir er egen filmavdelning.</p></div>
+  <div class="shead"><h2 id="team-rubrik">Teamet ni <em>jobbar med.</em></h2><p>Samma engagerade team i varje produktion. Vi lär känna ert varumärke och agerar som er externa filmavdelning.</p></div>
   </div>
 </section>
 
@@ -1149,9 +1156,31 @@ main .glass::before,main .glass::after{display:none!important}
 </div>
 </main>
 
-<footer class="emk-footer">
-  <span>© <span id="emk-year"></span> EMK Marketing</span>
-  <a href="/">Till startsidan →</a>
+<footer class="emkx-footer">
+  <div class="emkx-footer__in">
+    <div class="emkx-footer__inner">
+      <div class="emkx-footer__brand">
+        <img src="/images/logos/emk-logo-cream.svg" alt="EMK Marketing">
+        <p>Filmproduktion i Stockholm. Företagsfilm, annonsfilm och film för sociala medier till fast pris i månaden.</p>
+        <span class="emkx-footer__org">Org.nr 559415-5090</span>
+      </div>
+      <div class="emkx-footer__col">
+        <h4>Sidor</h4>
+        <a href="/">Startsida</a><a href="/process">Så funkar det</a><a href="/priser">Priser</a><a href="/portfolio">Portfolio</a><a href="/om-oss">Om oss</a><a href="/kontakt">Kontakt</a>
+      </div>
+      <div class="emkx-footer__col">
+        <h4>Film</h4>
+        <a href="/foretagsfilm">Företagsfilm</a><a href="/recensioner">Recensioner</a>
+      </div>
+      <div class="emkx-footer__col">
+        <h4>Ta kontakt</h4>
+        <a href="mailto:info@emkmarketing.se">info@emkmarketing.se</a>
+        <span>Läggestavägen 34, 124 31 Stockholm</span>
+        <a href="https://www.instagram.com/emk.marketing/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="emkx-footer__bottom">© <span id="emk-year" class="emkx-year"></span> EMK Marketing. Alla rättigheter reserverade.</div>
+  </div>
 </footer>
 
 <script>
@@ -1373,5 +1402,6 @@ d.querySelector('summary').addEventListener('click',function(e){e.preventDefault
   }, 3200);
 })();
 </script>
+<script src="/emk-chrome.js" defer></script>
 </body>
 </html>

@@ -79,19 +79,26 @@ body::before{content:"";position:absolute;inset:0 0 auto 0;height:1000px;z-index
 .emk-footer a:hover{color:var(--gold)}
 @media(max-width:768px){.hero{padding:120px 16px 40px}.grid{padding:0 16px 64px}.rc{padding:24px}.cta{margin:0 16px 64px;border-radius:24px}.emk-footer{flex-direction:column;gap:8px;padding:32px 16px}}
 </style>
+<link rel="stylesheet" href="/emk-chrome.css">
 </head>
 <body>
-<div class="emk-topnav">
-  <nav class="emk-nav">
-    <a href="/" class="emk-nav__logo"><img src="images/logos/emk-logo-gold.svg" alt="EMK Marketing"></a>
-    <div class="emk-nav__links">
-      <a href="/process">Så funkar det</a>
-      <a href="/priser">Priser</a>
-      <a href="/portfolio">Portfolio</a>
-      <a href="/om-oss">Om oss</a>
-    </div>
-    <a class="emk-nav__cta emk-nav__cta--side" href="/kontakt">Boka möte</a>
-  </nav>
+<nav class="emkx-nav" aria-label="Huvudmeny">
+  <a href="/" class="emkx-nav__logo"><img src="/images/logos/emk-logo-gold.svg" alt="EMK Marketing"></a>
+  <div class="emkx-nav__links">
+    <a href="/process">Så funkar det</a>
+    <a href="/priser">Priser</a>
+    <a href="/portfolio">Portfolio</a>
+    <a href="/om-oss">Om oss</a>
+  </div>
+  <a class="emkx-nav__cta" href="/kontakt">Boka möte</a>
+  <button class="emkx-nav__burger" type="button" aria-label="Öppna meny" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="emkx-mm" aria-hidden="true">
+  <a href="/process">Så funkar det</a>
+  <a href="/priser">Priser</a>
+  <a href="/portfolio">Portfolio</a>
+  <a href="/om-oss">Om oss</a>
+  <a class="emkx-mm__cta" href="/kontakt">Boka möte</a>
 </div>
 <main>
   <section class="hero">
@@ -132,9 +139,31 @@ body::before{content:"";position:absolute;inset:0 0 auto 0;height:1000px;z-index
     <a class="btn" href="/kontakt">Boka 15 min samtal →</a>
   </section>
 </main>
-<footer class="emk-footer">
-  <span>© <span id="emk-year"></span> EMK Marketing</span>
-  <a href="/">Till startsidan →</a>
+<footer class="emkx-footer">
+  <div class="emkx-footer__in">
+    <div class="emkx-footer__inner">
+      <div class="emkx-footer__brand">
+        <img src="/images/logos/emk-logo-cream.svg" alt="EMK Marketing">
+        <p>Filmproduktion i Stockholm. Företagsfilm, annonsfilm och film för sociala medier till fast pris i månaden.</p>
+        <span class="emkx-footer__org">Org.nr 559415-5090</span>
+      </div>
+      <div class="emkx-footer__col">
+        <h4>Sidor</h4>
+        <a href="/">Startsida</a><a href="/process">Så funkar det</a><a href="/priser">Priser</a><a href="/portfolio">Portfolio</a><a href="/om-oss">Om oss</a><a href="/kontakt">Kontakt</a>
+      </div>
+      <div class="emkx-footer__col">
+        <h4>Film</h4>
+        <a href="/foretagsfilm">Företagsfilm</a><a href="/recensioner">Recensioner</a>
+      </div>
+      <div class="emkx-footer__col">
+        <h4>Ta kontakt</h4>
+        <a href="mailto:info@emkmarketing.se">info@emkmarketing.se</a>
+        <span>Läggestavägen 34, 124 31 Stockholm</span>
+        <a href="https://www.instagram.com/emk.marketing/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="emkx-footer__bottom">© <span id="emk-year" class="emkx-year"></span> EMK Marketing. Alla rättigheter reserverade.</div>
+  </div>
 </footer>
 <script>document.getElementById('emk-year').textContent=new Date().getFullYear();
 (function(){var n=document.querySelector('.emk-topnav');if(!n)return;function on(){n.classList.toggle('is-scrolled',window.scrollY>40);}on();window.addEventListener('scroll',on,{passive:true});})();</script>
@@ -150,5 +179,6 @@ body::before{content:"";position:absolute;inset:0 0 auto 0;height:1000px;z-index
   });
 })();
 </script>
+<script src="/emk-chrome.js" defer></script>
 </body>
 </html>
