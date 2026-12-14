@@ -1023,6 +1023,7 @@
     #emk-lp .emk-qz__other input::placeholder{color:rgba(245,241,232,.3)}
     #emk-lp .emk-qz__other input:focus{outline:none;border-bottom-color:#DFA438}
     #emk-lp .emk-qz__btn--next{margin-top:32px}
+    #emk-lp .emk-qz__other[hidden],#emk-lp .emk-qz__btn[hidden]{display:none}
     #emk-lp .emk-qz .emk-rev--mini{max-width:none;margin-top:40px;padding-top:32px;border-top:1px solid rgba(245,241,232,.12)}
     #emk-lp .emk-qz .emk-rev--mini .emk-rev__item{background:#262420;grid-template-columns:40px minmax(0,1fr) auto;row-gap:8px;padding:16px}
     #emk-lp .emk-qz .emk-rev--mini .emk-rev__who{grid-column:2 / -1}
@@ -1423,8 +1424,10 @@
             <label class="emk-qz__opt"><input type="radio" name="Roll" value="Grundare eller vd"><span>Grundare eller vd</span></label>
             <label class="emk-qz__opt"><input type="radio" name="Roll" value="Marknadschef"><span>Marknadschef</span></label>
             <label class="emk-qz__opt"><input type="radio" name="Roll" value="Marknadsförare eller kommunikatör"><span>Marknadsförare eller kommunikatör</span></label>
-            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Något annat"><span>Något annat</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Något annat" data-other><span>Något annat</span></label>
           </div>
+          <label class="emk-qz__other" hidden>Vilken roll har du?<input type="text" name="Roll, annat" placeholder="Skriv här" autocomplete="organization-title"></label>
+          <button class="emk-qz__btn emk-qz__btn--next" type="button" data-next hidden>Nästa</button>
         </div>
         <div class="emk-qz__step" data-step="2" role="radiogroup" aria-labelledby="emk-qz-q2" hidden>
           <h3 id="emk-qz-q2">Hur många är ni i företaget?</h3>
@@ -1432,26 +1435,34 @@
             <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="1–5 personer"><span>1–5 personer</span></label>
             <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="6–20 personer"><span>6–20 personer</span></label>
             <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="21–50 personer"><span>21–50 personer</span></label>
-            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="Fler än 50"><span>Fler än 50</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="51–200 personer"><span>51–200 personer</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="Fler än 200"><span>Fler än 200</span></label>
           </div>
         </div>
         <div class="emk-qz__step" data-step="3" role="radiogroup" aria-labelledby="emk-qz-q3" hidden>
-          <h3 id="emk-qz-q3">Hur mycket har ni lagt på film tidigare?</h3>
+          <h3 id="emk-qz-q3">Hur mycket lade ni på film förra året?</h3>
           <div class="emk-qz__opts">
-            <label class="emk-qz__opt"><input type="radio" name="Tidigare investerat i film" value="Inget ännu"><span>Inget ännu</span></label>
-            <label class="emk-qz__opt"><input type="radio" name="Tidigare investerat i film" value="Under 50 000 kr"><span>Under 50 000 kr</span></label>
-            <label class="emk-qz__opt"><input type="radio" name="Tidigare investerat i film" value="50 000–150 000 kr"><span>50 000–150 000 kr</span></label>
-            <label class="emk-qz__opt"><input type="radio" name="Tidigare investerat i film" value="Över 150 000 kr"><span>Över 150 000 kr</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="Inget"><span>Inget</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="Under 50 000 kr"><span>Under 50 000 kr</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="50 000–150 000 kr"><span>50 000–150 000 kr</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="150 000–500 000 kr"><span>150 000–500 000 kr</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="Över 500 000 kr"><span>Över 500 000 kr</span></label>
           </div>
         </div>
-        <div class="emk-qz__step" data-step="4" role="radiogroup" aria-labelledby="emk-qz-q4" hidden>
+        <div class="emk-qz__step emk-qz__step--multi" data-step="4" role="group" aria-labelledby="emk-qz-q4" hidden>
           <h3 id="emk-qz-q4">Vad vill ni att film ska göra för er?</h3>
+          <p class="emk-qz__hint">Välj ett eller flera.</p>
           <div class="emk-qz__opts">
-            <label class="emk-qz__opt"><input type="radio" name="Mål" value="Ge oss fler kunder"><span>Ge oss fler kunder</span></label>
-            <label class="emk-qz__opt"><input type="radio" name="Mål" value="Göra oss mer synliga"><span>Göra oss mer synliga</span></label>
-            <label class="emk-qz__opt"><input type="radio" name="Mål" value="Hjälpa oss att rekrytera"><span>Hjälpa oss att rekrytera</span></label>
-            <label class="emk-qz__opt"><input type="radio" name="Mål" value="Lansera något nytt"><span>Lansera något nytt</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Ge oss fler kunder"><span>Ge oss fler kunder</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Göra oss mer synliga"><span>Göra oss mer synliga</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Bygga förtroende för varumärket"><span>Bygga förtroende för varumärket</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Förklara vad vi gör"><span>Förklara vad vi gör</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Ge oss innehåll till sociala medier"><span>Ge oss innehåll till sociala medier</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Hjälpa oss att rekrytera"><span>Hjälpa oss att rekrytera</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Lansera något nytt"><span>Lansera något nytt</span></label>
           </div>
+          <input type="hidden" name="Mål" value="">
+          <button class="emk-qz__btn emk-qz__btn--next" type="button" data-next>Nästa</button>
         </div>
         <div class="emk-qz__step emk-qz__step--multi" data-step="5" role="group" aria-labelledby="emk-qz-q5" hidden>
           <h3 id="emk-qz-q5">Vad är era största problem just nu?</h3>
@@ -2075,11 +2086,12 @@
   var form=document.getElementById('emk-qz-form'); if(!form) return;
   var steps=Array.prototype.slice.call(form.querySelectorAll('.emk-qz__step'));
   var bar=form.querySelector('.emk-qz__bar span'), back=form.querySelector('.emk-qz__back'), cur=0, last=steps.length-1;
-  var multi=form.querySelector('.emk-qz__step--multi'), multiOut=multi && multi.querySelector('input[type=hidden]');
+  var multis=Array.prototype.slice.call(form.querySelectorAll('.emk-qz__step--multi'));
   function syncMulti(){
-    if(!multi) return;
-    var v=Array.prototype.map.call(multi.querySelectorAll('input[type=checkbox]:checked'), function(c){ return c.value; });
-    multiOut.value=v.join(', ');
+    multis.forEach(function(m){
+      var v=Array.prototype.map.call(m.querySelectorAll('input[type=checkbox]:checked'), function(c){ return c.value; });
+      m.querySelector('input[type=hidden]').value=v.join(', ');
+    });
   }
   function go(n){
     if(n<0||n>last) return;
@@ -2093,14 +2105,25 @@
   Array.prototype.forEach.call(form.querySelectorAll('[data-next]'), function(b){ b.addEventListener('click', function(){ go(cur+1); }); });
   back.addEventListener('click', function(){ go(cur-1); });
   steps.forEach(function(st, idx){
+    var other=st.querySelector('.emk-qz__other[hidden], .emk-qz__other'), otherBtn=st.querySelector('.emk-qz__btn--next');
+    var hasOtherRadio=!!st.querySelector('input[type=radio][data-other]');
     Array.prototype.forEach.call(st.querySelectorAll('input[type=radio]'), function(r){
-      r.addEventListener('click', function(){ if(cur===idx) setTimeout(function(){ if(cur===idx) go(idx+1); }, 280); });
+      r.addEventListener('click', function(){
+        if(hasOtherRadio){
+          var isOther=r.hasAttribute('data-other');
+          other.hidden=!isOther; otherBtn.hidden=!isOther;
+          if(isOther){ setTimeout(function(){ try{ other.querySelector('input').focus({preventScroll:true}); }catch(e){} }, 60); return; }
+          other.querySelector('input').value='';
+        }
+        if(cur===idx) setTimeout(function(){ if(cur===idx) go(idx+1); }, 280);
+      });
     });
   });
   form.addEventListener('submit', syncMulti);
   form.addEventListener('keydown', function(e){
     if(e.key!=='Enter' || cur===last || e.target.type==='button') return;
-    e.preventDefault(); if(steps[cur]===multi) go(cur+1);
+    e.preventDefault();
+    var nb=steps[cur].querySelector('[data-next]'); if(nb && !nb.hidden) go(cur+1);
   });
 })();
 </script>
