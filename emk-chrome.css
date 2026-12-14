@@ -39,7 +39,7 @@
 :is(#emk-lp,body) .emkx-footer{box-sizing:border-box;width:100%;max-width:1280px;margin:96px auto 0;padding:0 32px;font-family:'DM Sans',sans-serif;display:block;text-align:left}
 :is(#emk-lp,body) .emkx-footer *{box-sizing:border-box}
 :is(#emk-lp,body) .emkx-footer__in{border-top:1px solid #2E2E2E;padding:56px 0 40px}
-:is(#emk-lp,body) .emkx-footer__inner{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.2fr;gap:48px}
+:is(#emk-lp,body) .emkx-footer__inner{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:48px}
 :is(#emk-lp,body) .emkx-footer__brand img{height:64px;width:auto;display:block;margin:0 0 24px}
 :is(#emk-lp,body) .emkx-footer__brand p{color:#908C80;font-size:16px;line-height:1.6;max-width:300px;margin:0 0 16px}
 :is(#emk-lp,body) .emkx-footer__org{font-size:13px;color:#908C80}
