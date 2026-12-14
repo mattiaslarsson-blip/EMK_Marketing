@@ -920,7 +920,7 @@
     #emk-lp .emk-kar__play svg{width:26px;height:26px;fill:#F5F1E8;margin-left:3px}
     #emk-lp .emk-kar__cap{position:absolute;left:24px;right:24px;bottom:24px;z-index:1;display:flex;flex-direction:column}
     #emk-lp .emk-kar__cap b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#F5F1E8}
-    #emk-lp .emk-kar__cap span{font-size:14px;font-weight:600;color:#DFA438;margin-top:8px}
+    #emk-lp .emk-kar__cap span{font-size:14px;font-weight:600;color:#F5F1E8;margin-top:8px}
     #emk-lp .emk-kar__step{display:flex;flex-direction:column;justify-content:flex-start}
     #emk-lp .emk-kar__step img{display:block;width:100%;height:224px;object-fit:cover;flex:none}
     #emk-lp .emk-kar__tx{padding:32px 24px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
@@ -937,7 +937,7 @@
     #emk-lp .emk-kar__arr--prev{left:24px}
     #emk-lp .emk-kar__arr--next{right:24px}
     #emk-lp .emk-kar__arr:focus-visible,#emk-lp .emk-kar__btn:focus-visible{outline:2px solid #DFA438;outline-offset:3px}
-    #emk-lp .emk-kar__foot{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:32px}
+    #emk-lp .emk-kar__foot{display:flex;align-items:center;justify-content:flex-start;gap:24px;margin-top:32px}
     #emk-lp .emk-rev{flex:1;min-width:0;max-width:760px}
     #emk-lp .emk-rev__item{display:none;width:100%;box-sizing:border-box;grid-template-columns:40px auto auto minmax(0,1fr) auto;column-gap:16px;align-items:center;text-align:left;padding:8px 16px;border:0;border-radius:16px;background:#1C1B18;color:#F5F1E8;font:inherit;cursor:pointer}
     #emk-lp .emk-rev__item.is-on{display:grid;animation:emkRevIn .45s ease both}
@@ -948,6 +948,18 @@
     #emk-lp .emk-rev__who b{font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap}
     #emk-lp .emk-rev__who span{font-size:13px;line-height:1.4;color:#A8A396;white-space:nowrap}
     #emk-lp .emk-rev__q{font-size:16px;line-height:1.5;font-weight:500;color:#D6D1C4;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}
+    #emk-lp .emk-rev{touch-action:pan-y;position:relative}
+    #emk-lp .emk-rev::after{content:"";position:absolute;top:0;right:0;bottom:10px;width:112px;border-radius:0 16px 16px 0;background:linear-gradient(90deg,rgba(245,241,232,0),rgba(245,241,232,.22));opacity:0;pointer-events:none}
+    #emk-lp .emk-rev.is-hint::after{animation:emkRevHint 1.2s ease-out .25s both}
+    @keyframes emkRevHint{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){ #emk-lp .emk-rev.is-hint::after{animation:none} }
+    #emk-lp .emk-rev__bar{height:2px;margin:8px 16px 0;border-radius:2px;background:rgba(245,241,232,.14);overflow:hidden;opacity:0;transition:opacity .5s ease}
+    #emk-lp .emk-rev__bar.is-show{opacity:1;transition-duration:.15s}
+    #emk-lp .emk-rev__bar span{display:block;height:100%;width:7.6923%;border-radius:2px;background:#F5F1E8;transition:transform .3s ease}
+    #emk-lp .emk-rev[data-dir="-1"] .emk-rev__item.is-on{animation-name:emkRevInL}
+    #emk-lp .emk-rev[data-dir="1"] .emk-rev__item.is-on{animation-name:emkRevInR}
+    @keyframes emkRevInR{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+    @keyframes emkRevInL{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
     #emk-lp .emk-rev__stars{display:inline-flex;gap:2px}
     #emk-lp .emk-rev__stars svg{width:14px;height:14px;fill:#DFA438}
     #emk-lp .emk-rev__more{font-size:14px;font-weight:700;color:#A8A396;white-space:nowrap}
@@ -1304,6 +1316,7 @@
         <span class="emk-rev__q">”EMK Marketing har gjort ett jobb åt oss och kvaliteten på arbetet var utmärkt. Jag rekommenderar dem.”</span>
         <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
       </button>
+      <div class="emk-rev__bar" aria-hidden="true"><span></span></div>
     </div>
   </div>
 </section>
@@ -1825,23 +1838,60 @@
 (function(){
   var box=document.getElementById('emk-rev'); if(!box) return;
   var items=Array.prototype.slice.call(box.querySelectorAll('.emk-rev__item')); if(!items.length) return;
-  var i=0, open=false, hover=false;
+  var bar=box.querySelector('.emk-rev__bar'), thumb=bar && bar.querySelector('span');
+  if(thumb) thumb.style.width=(100/items.length)+'%';
+  var i=0, hover=false, pauseUntil=0, barTimer=null, dragged=false;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function isOpen(){ return items[i].getAttribute('aria-expanded')==='true'; }
+  function flash(){
+    if(!bar) return; bar.classList.add('is-show'); clearTimeout(barTimer);
+    barTimer=setTimeout(function(){ bar.classList.remove('is-show'); }, 900);
+  }
+  function show(n, dir){
+    var cur=items[i]; cur.classList.remove('is-on');
+    cur.setAttribute('aria-expanded','false'); cur.querySelector('.emk-rev__more').textContent='Läs mer';
+    i=(n+items.length)%items.length; box.setAttribute('data-dir', dir<0?'-1':'1'); items[i].classList.add('is-on');
+    if(thumb) thumb.style.transform='translateX('+(i*100)+'%)';
+    flash();
+  }
+  function manual(dir){ show(i+dir, dir); pauseUntil=Date.now()+12000; }
   items.forEach(function(it){
-    var more=it.querySelector('.emk-rev__more'), q=it.querySelector('.emk-rev__q');
     it.addEventListener('click', function(){
-      open = it.getAttribute('aria-expanded') !== 'true';
+      if(dragged){ dragged=false; return; }
+      var open = it.getAttribute('aria-expanded') !== 'true';
       it.setAttribute('aria-expanded', open ? 'true' : 'false');
-      more.textContent = open ? 'Visa mindre' : 'Läs mer';
+      it.querySelector('.emk-rev__more').textContent = open ? 'Visa mindre' : 'Läs mer';
     });
   });
+  var x0=null, y0=null;
+  box.addEventListener('pointerdown', function(e){ x0=e.clientX; y0=e.clientY; dragged=false; });
+  box.addEventListener('pointerup', function(e){
+    if(x0===null) return; var dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.5){ dragged=true; manual(dx<0?1:-1); setTimeout(function(){ dragged=false; }, 300); }
+  });
+  box.addEventListener('pointercancel', function(){ x0=null; });
+  var wheelAt=0;
+  box.addEventListener('wheel', function(e){
+    if(Math.abs(e.deltaX)<30 || Math.abs(e.deltaX)<Math.abs(e.deltaY) || Date.now()-wheelAt<500) return;
+    wheelAt=Date.now(); manual(e.deltaX>0?1:-1);
+  }, {passive:true});
+  box.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'){ manual(1); items[i].focus(); } else if(e.key==='ArrowLeft'){ manual(-1); items[i].focus(); }
+  });
+  if('IntersectionObserver' in window && !reduce){
+    var hint=new IntersectionObserver(function(en){
+      if(!en[0].isIntersecting) return; hint.disconnect(); box.classList.add('is-hint');
+      setTimeout(function(){ box.classList.remove('is-hint'); }, 1800);
+    }, {threshold:.9});
+    hint.observe(box);
+  }
   box.addEventListener('mouseenter', function(){ hover=true; });
   box.addEventListener('mouseleave', function(){ hover=false; });
   if (reduce || items.length < 2) return;
   setInterval(function(){
-    if (open || hover || document.hidden) return;
-    items[i].classList.remove('is-on'); i=(i+1)%items.length; items[i].classList.add('is-on');
-  }, 5000);
+    if (isOpen() || hover || document.hidden || Date.now()<pauseUntil) return;
+    show(i+1, 1);
+  }, 4000);
 })();
 </script>
 </body>
