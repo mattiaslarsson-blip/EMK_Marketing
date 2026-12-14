@@ -987,6 +987,76 @@
       #emk-lp .emk-rev__more{grid-column:1 / 3;grid-row:3}
       #emk-lp .emk-kar__more{display:inline-block;margin-top:24px}
     }
+    /* ===== Frågor: krok + fem frågor + kontakt ===== */
+    #emk-lp .emk-qz{padding:0 0 96px;background:#111111;scroll-margin-top:96px}
+    #emk-lp .emk-qz__inner{box-sizing:border-box;max-width:1280px;margin:0 auto;padding:0 48px}
+    #emk-lp .emk-qz__card{position:relative;box-sizing:border-box;max-width:640px;margin:0 auto;min-height:720px;border-radius:24px;background:#1C1B18;overflow:hidden;display:flex;flex-direction:column}
+    #emk-lp .emk-qz__bar{position:absolute;left:0;right:0;top:0;height:2px;z-index:2}
+    #emk-lp .emk-qz__bar span{display:block;height:100%;width:0;background:#DFA438;transition:width .35s ease}
+    #emk-lp .emk-qz__step{border:0;margin:0;padding:48px 40px 0;min-width:0;display:flex;flex-direction:column;flex:1}
+    #emk-lp .emk-qz__step[hidden]{display:none}
+    #emk-lp .emk-qz__step.is-on{animation:emkQzIn .35s ease both}
+    @keyframes emkQzIn{from{opacity:0}to{opacity:1}}
+    #emk-lp .emk-qz__hook{position:relative;padding:0;justify-content:flex-end}
+    #emk-lp .emk-qz__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+    #emk-lp .emk-qz__hook::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,0) 0%,rgba(17,17,17,0) 42%,rgba(17,17,17,.55) 66%,rgba(17,17,17,.9) 100%)}
+    #emk-lp .emk-qz__over{position:relative;z-index:1;padding:40px}
+    #emk-lp .emk-qz__num{font-size:96px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#F5F1E8;text-shadow:0 2px 24px rgba(0,0,0,.6);margin:0 0 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #emk-lp .emk-qz h2{font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:#F5F1E8;text-shadow:0 1px 16px rgba(0,0,0,.7);margin:0 0 8px}
+    #emk-lp .emk-qz__lead{font-size:16px;line-height:1.5;color:#D6D1C4;text-shadow:0 1px 16px rgba(0,0,0,.7);margin:0 0 24px}
+    #emk-lp .emk-qz h3{padding:0;font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.03em;color:#F5F1E8;margin:0 0 24px;text-wrap:balance}
+    #emk-lp .emk-qz__opts{display:flex;flex-direction:column;border-top:1px solid rgba(245,241,232,.12)}
+    #emk-lp .emk-qz__opt{position:relative;display:block;cursor:pointer}
+    #emk-lp .emk-qz__opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+    #emk-lp .emk-qz__opt span{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:16px 0;border-bottom:1px solid rgba(245,241,232,.12);font-size:18px;font-weight:500;line-height:1.3;color:#F5F1E8;transition:color .15s ease,padding .2s ease}
+    #emk-lp .emk-qz__opt span::after{content:"→";flex:none;font-size:18px;color:rgba(245,241,232,.35);transition:color .15s ease,transform .2s ease}
+    #emk-lp .emk-qz__opt:hover span::after{color:#DFA438;transform:translateX(4px)}
+    #emk-lp .emk-qz__opt input:checked + span{color:#DFA438}
+    #emk-lp .emk-qz__opt input:checked + span::after{color:#DFA438;transform:translateX(4px)}
+    #emk-lp .emk-qz__opt input:focus-visible + span{outline:2px solid #DFA438;outline-offset:3px}
+    #emk-lp .emk-qz__hint{font-size:14px;font-weight:600;color:#A8A396;margin:-16px 0 16px}
+    #emk-lp .emk-qz__step--multi .emk-qz__opt span::after{content:"";width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(245,241,232,.35);font-size:14px;font-weight:800;line-height:20px;text-align:center;transform:none}
+    #emk-lp .emk-qz__step--multi .emk-qz__opt:hover span::after{transform:none;box-shadow:inset 0 0 0 1.5px #DFA438}
+    #emk-lp .emk-qz__step--multi .emk-qz__opt input:checked + span::after{content:"✓";background:#DFA438;color:#111111;box-shadow:none;transform:none}
+    #emk-lp .emk-qz__other{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#A8A396;margin-top:24px}
+    #emk-lp .emk-qz__other input{box-sizing:border-box;width:100%;height:48px;padding:0;border:0;border-bottom:1px solid rgba(245,241,232,.25);border-radius:0;background:transparent;color:#F5F1E8;font:inherit;font-size:18px;font-weight:500}
+    #emk-lp .emk-qz__other input::placeholder{color:rgba(245,241,232,.3)}
+    #emk-lp .emk-qz__other input:focus{outline:none;border-bottom-color:#DFA438}
+    #emk-lp .emk-qz__btn--next{margin-top:32px}
+    #emk-lp .emk-qz .emk-rev--mini{max-width:none;margin-top:40px;padding-top:32px;border-top:1px solid rgba(245,241,232,.12)}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__item{background:#262420;grid-template-columns:40px minmax(0,1fr) auto;row-gap:8px;padding:16px}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__who{grid-column:2 / -1}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__who b,#emk-lp .emk-qz .emk-rev--mini .emk-rev__who span{white-space:normal}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__q{grid-column:1 / -1;grid-row:2;-webkit-line-clamp:2}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__item[aria-expanded="true"] .emk-rev__q{-webkit-line-clamp:unset}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__more{grid-column:1 / 3;grid-row:3}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__stars{grid-column:3;grid-row:3;justify-self:end;align-self:center}
+    #emk-lp .emk-qz .emk-rev--mini::after{top:32px}
+    #emk-lp .emk-qz__fields{display:flex;flex-direction:column;gap:24px}
+    #emk-lp .emk-qz__fields label{display:flex;flex-direction:column;gap:0;font-size:14px;font-weight:600;color:#A8A396}
+    #emk-lp .emk-qz__fields input{box-sizing:border-box;width:100%;height:48px;padding:0;border-radius:0;border:0;border-bottom:1px solid rgba(245,241,232,.25);background:transparent;color:#F5F1E8;font:inherit;font-size:18px;font-weight:500}
+    #emk-lp .emk-qz__fields input:focus{outline:none;border-bottom-color:#DFA438}
+    #emk-lp .emk-qz__btn{width:100%;height:56px;border:0;border-radius:12px;background:#DFA438;color:#111111;font-family:'DM Sans',sans-serif;font-size:18px;font-weight:700;letter-spacing:.03em;cursor:pointer}
+    #emk-lp .emk-qz__fields + .emk-qz__btn{margin-top:32px}
+    #emk-lp .emk-qz__btn:hover{background:#ecb44b}
+    #emk-lp .emk-qz__btn:focus-visible,#emk-lp .emk-qz__back:focus-visible{outline:2px solid #DFA438;outline-offset:3px}
+    #emk-lp .emk-qz__note{font-size:14px;color:#A8A396;margin:16px 0 0;text-align:center}
+    #emk-lp .emk-qz__back{align-self:flex-start;margin:24px 40px 32px;padding:8px 0;border:0;background:none;color:#A8A396;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+    #emk-lp .emk-qz__back[hidden]{display:none}
+    @media (max-width:767px){
+      #emk-lp .emk-qz{padding-bottom:64px}
+      #emk-lp .emk-qz__inner{padding:0 16px}
+      #emk-lp .emk-qz__card{min-height:640px}
+      #emk-lp .emk-qz__step{padding:40px 24px 0}
+      #emk-lp .emk-qz__hook{padding:0}
+      #emk-lp .emk-qz__over{padding:24px}
+      #emk-lp .emk-qz__num{font-size:80px}
+      #emk-lp .emk-qz h2{font-size:17px}
+      #emk-lp .emk-qz h3{font-size:24px}
+      #emk-lp .emk-qz__opt span{font-size:17px;min-height:64px}
+      #emk-lp .emk-qz__back{margin:16px 24px 24px}
+    }
+    @media (prefers-reduced-motion:reduce){ #emk-lp .emk-qz__step.is-on{animation:none} #emk-lp .emk-qz__bar span{transition:none} }
     /* ===== Roterande bevisrad under hero-knapparna ===== */
     #emk-lp .emk-hp { position:relative; height:24px; margin-top:24px; overflow:hidden; }
     #emk-lp .emk-hp__item { position:absolute; inset:0; margin:0; display:flex; align-items:center; gap:8px; white-space:nowrap;
@@ -1325,6 +1395,101 @@
   <button class="emk-lb__close" type="button" aria-label="Stäng">×</button>
   <div class="emk-lb__box" id="emk-lb-box"></div>
 </div>
+
+  <!-- FRÅGOR: krok + fem frågor + kontaktuppgifter, skickas som en förfrågan -->
+  <section class="emk-qz" id="emk-qz" aria-labelledby="emk-qz-rubrik">
+    <div class="emk-qz__inner">
+      <form class="emk-qz__card" id="emk-qz-form" action="https://formsubmit.co/info@emkmarketing.se" method="POST">
+        <input type="hidden" name="_subject" value="Ny lead – Frågorna på startsidan">
+        <input type="hidden" name="_next" value="https://emkmarketing.se/tack.html">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_cc" value="mattias.larsson@emkmarketing.se">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="Sida" value="/ (frågorna)">
+        <div class="emk-qz__bar" aria-hidden="true"><span></span></div>
+        <div class="emk-qz__step emk-qz__hook is-on" data-step="0">
+          <img class="emk-qz__img" src="images/portfolio/bild-16.jpg" alt="" loading="lazy">
+          <div class="emk-qz__over">
+            <p class="emk-qz__num" id="emk-qz-num">3×</p>
+            <h2 id="emk-qz-rubrik">Så mycket billigare blev varje resultat för en kund när våra filmer gick i annonserna.</h2>
+            <p class="emk-qz__lead">Vad skulle film kunna göra för er? Svara på några snabba frågor, så återkommer vi med ett förslag.</p>
+            <button class="emk-qz__btn" type="button" data-next>Börja</button>
+          </div>
+        </div>
+        <div class="emk-qz__step" data-step="1" role="radiogroup" aria-labelledby="emk-qz-q1" hidden>
+          <h3 id="emk-qz-q1">Vilken roll har du?</h3>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Grundare eller vd"><span>Grundare eller vd</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Marknadschef"><span>Marknadschef</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Marknadsförare eller kommunikatör"><span>Marknadsförare eller kommunikatör</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Något annat"><span>Något annat</span></label>
+          </div>
+        </div>
+        <div class="emk-qz__step" data-step="2" role="radiogroup" aria-labelledby="emk-qz-q2" hidden>
+          <h3 id="emk-qz-q2">Hur många är ni i företaget?</h3>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="1–5 personer"><span>1–5 personer</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="6–20 personer"><span>6–20 personer</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="21–50 personer"><span>21–50 personer</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="Fler än 50"><span>Fler än 50</span></label>
+          </div>
+        </div>
+        <div class="emk-qz__step" data-step="3" role="radiogroup" aria-labelledby="emk-qz-q3" hidden>
+          <h3 id="emk-qz-q3">Hur mycket har ni lagt på film tidigare?</h3>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="radio" name="Tidigare investerat i film" value="Inget ännu"><span>Inget ännu</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Tidigare investerat i film" value="Under 50 000 kr"><span>Under 50 000 kr</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Tidigare investerat i film" value="50 000–150 000 kr"><span>50 000–150 000 kr</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Tidigare investerat i film" value="Över 150 000 kr"><span>Över 150 000 kr</span></label>
+          </div>
+        </div>
+        <div class="emk-qz__step" data-step="4" role="radiogroup" aria-labelledby="emk-qz-q4" hidden>
+          <h3 id="emk-qz-q4">Vad vill ni att film ska göra för er?</h3>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="radio" name="Mål" value="Ge oss fler kunder"><span>Ge oss fler kunder</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Mål" value="Göra oss mer synliga"><span>Göra oss mer synliga</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Mål" value="Hjälpa oss att rekrytera"><span>Hjälpa oss att rekrytera</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Mål" value="Lansera något nytt"><span>Lansera något nytt</span></label>
+          </div>
+        </div>
+        <div class="emk-qz__step emk-qz__step--multi" data-step="5" role="group" aria-labelledby="emk-qz-q5" hidden>
+          <h3 id="emk-qz-q5">Vad är era största problem just nu?</h3>
+          <p class="emk-qz__hint">Välj ett eller flera.</p>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="checkbox" value="Tiden räcker inte till"><span>Tiden räcker inte till</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Vi vet inte vad vi ska filma"><span>Vi vet inte vad vi ska filma</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Det vi gör ger inga resultat"><span>Det vi gör ger inga resultat</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Vi har ingen som kan filma"><span>Vi har ingen som kan filma</span></label>
+          </div>
+          <label class="emk-qz__other">Något annat?<input type="text" name="Annat problem" placeholder="Skriv här" autocomplete="off"></label>
+          <input type="hidden" name="Största problem" value="">
+          <button class="emk-qz__btn emk-qz__btn--next" type="button" data-next>Nästa</button>
+        </div>
+        <div class="emk-qz__step" data-step="6" role="radiogroup" aria-labelledby="emk-qz-q6" hidden>
+          <h3 id="emk-qz-q6">När vill ni komma igång?</h3>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="radio" name="Tidsram" value="Så snart som möjligt"><span>Så snart som möjligt</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Tidsram" value="Inom tre månader"><span>Inom tre månader</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Tidsram" value="Vi tittar bara just nu"><span>Vi tittar bara just nu</span></label>
+          </div>
+        </div>
+        <div class="emk-qz__step" data-step="7" hidden>
+          <h3>Vart ska vi skicka förslaget?</h3>
+          <div class="emk-qz__fields">
+            <label>Namn<input type="text" name="Namn" autocomplete="name" required></label>
+            <label>Företag<input type="text" name="Företag" autocomplete="organization" required></label>
+            <label>Företagsmejl<input type="email" name="Företagsmail" autocomplete="email" required></label>
+            <label>Telefon (valfritt)<input type="tel" name="Telefon" autocomplete="tel"></label>
+          </div>
+          <button class="emk-qz__btn" type="submit">Skicka</button>
+          <p class="emk-qz__note">Vi hör av oss inom 24 timmar.</p>
+          <div class="emk-rev emk-rev--mini" data-rev-clone aria-label="Omdömen från kunder"></div>
+        </div>
+        <button class="emk-qz__back" type="button" hidden>← Tillbaka</button>
+      </form>
+    </div>
+  </section>
 
   <!-- TIDSLINJE: sidan scrollar och tidslinjen glider i sidled. Fyra punkter: kontinuitet, fasta priser, resultatdrivet, snabba leveranser. -->
   <span id="emk-tjanster" aria-hidden="true"></span>  <!-- ankare för länkar till "Tjänster" (från menyn och andra sidor) -->
@@ -1836,7 +2001,8 @@
 </script>
 <script>
 (function(){
-  var box=document.getElementById('emk-rev'); if(!box) return;
+  function initRev(box){
+  if(!box) return;
   var items=Array.prototype.slice.call(box.querySelectorAll('.emk-rev__item')); if(!items.length) return;
   var bar=box.querySelector('.emk-rev__bar'), thumb=bar && bar.querySelector('span');
   if(thumb) thumb.style.width=(100/items.length)+'%';
@@ -1892,6 +2058,50 @@
     if (isOpen() || hover || document.hidden || Date.now()<pauseUntil) return;
     show(i+1, 1);
   }, 4000);
+  }
+  var main=document.getElementById('emk-rev');
+  var mini=document.querySelector('[data-rev-clone]');
+  if(main && mini){
+    Array.prototype.forEach.call(main.querySelectorAll('.emk-rev__item'), function(it, n){
+      var c=it.cloneNode(true); c.classList.toggle('is-on', n===0); c.setAttribute('aria-expanded','false'); mini.appendChild(c);
+    });
+    var b=document.createElement('div'); b.className='emk-rev__bar'; b.setAttribute('aria-hidden','true'); b.appendChild(document.createElement('span')); mini.appendChild(b);
+  }
+  initRev(main); initRev(mini);
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('emk-qz-form'); if(!form) return;
+  var steps=Array.prototype.slice.call(form.querySelectorAll('.emk-qz__step'));
+  var bar=form.querySelector('.emk-qz__bar span'), back=form.querySelector('.emk-qz__back'), cur=0, last=steps.length-1;
+  var multi=form.querySelector('.emk-qz__step--multi'), multiOut=multi && multi.querySelector('input[type=hidden]');
+  function syncMulti(){
+    if(!multi) return;
+    var v=Array.prototype.map.call(multi.querySelectorAll('input[type=checkbox]:checked'), function(c){ return c.value; });
+    multiOut.value=v.join(', ');
+  }
+  function go(n){
+    if(n<0||n>last) return;
+    syncMulti();
+    steps[cur].hidden=true; steps[cur].classList.remove('is-on');
+    cur=n; steps[cur].hidden=false; steps[cur].classList.add('is-on');
+    bar.style.width=(cur/last*100)+'%'; back.hidden = cur===0;
+    if(window.emkTrack && cur>0) window.emkTrack('fragor_steg', {steg: cur});
+    if(cur===last){ var f=steps[cur].querySelector('input'); setTimeout(function(){ try{ f.focus({preventScroll:true}); }catch(e){} }, 380); }
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('[data-next]'), function(b){ b.addEventListener('click', function(){ go(cur+1); }); });
+  back.addEventListener('click', function(){ go(cur-1); });
+  steps.forEach(function(st, idx){
+    Array.prototype.forEach.call(st.querySelectorAll('input[type=radio]'), function(r){
+      r.addEventListener('click', function(){ if(cur===idx) setTimeout(function(){ if(cur===idx) go(idx+1); }, 280); });
+    });
+  });
+  form.addEventListener('submit', syncMulti);
+  form.addEventListener('keydown', function(e){
+    if(e.key!=='Enter' || cur===last || e.target.type==='button') return;
+    e.preventDefault(); if(steps[cur]===multi) go(cur+1);
+  });
 })();
 </script>
 </body>
