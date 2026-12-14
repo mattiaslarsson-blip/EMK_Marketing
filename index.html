@@ -905,6 +905,76 @@
     #emk-lp .emk-hero-content .emk-cta-sub { display:block; margin-top:16px; font-size:14px; color:var(--muted-2); }
     #emk-lp .emk-ex__tags { flex-wrap:wrap !important; gap:8px !important; }
     #emk-lp #emk-cta-top { background:var(--gold); color:#111111; box-shadow:none; }
+    /* ===== Karusell: film + fem kort (ersätter exempelfilmer) ===== */
+    #emk-lp .emk-kar{padding:96px 0}
+    #emk-lp .emk-kar__head,#emk-lp .emk-kar__foot{box-sizing:border-box;max-width:1280px;margin:0 auto;padding:0 48px}
+    #emk-lp .emk-kar__head h2{font-size:48px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:#F5F1E8;max-width:900px;margin:0 0 48px;text-wrap:balance}
+    #emk-lp .emk-kar__head h2 em{font-style:normal;color:#DFA438}
+    #emk-lp .emk-kar__wrap{position:relative;box-sizing:border-box;max-width:1280px;margin:0 auto}
+    #emk-lp .emk-kar__row{display:flex;gap:24px;overflow-x:auto;padding:0 48px;scroll-padding-left:48px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    #emk-lp .emk-kar__row::-webkit-scrollbar{display:none}
+    #emk-lp .emk-kar .emk-kar__card{flex:none;box-sizing:border-box;width:304px;height:496px;border-radius:24px;overflow:hidden;position:relative;background:#1C1B18;scroll-snap-align:start;border:0;aspect-ratio:auto}
+    #emk-lp .emk-kar .emk-kar__film{padding:0;cursor:pointer;text-align:left;display:block}
+    #emk-lp .emk-kar .emk-kar__film:hover{transform:none}
+    #emk-lp .emk-kar__play{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:1;width:72px;height:72px;border-radius:50%;background:rgba(17,17,17,.55);box-shadow:inset 0 0 0 1.5px rgba(245,241,232,.6);display:grid;place-items:center}
+    #emk-lp .emk-kar__play svg{width:26px;height:26px;fill:#F5F1E8;margin-left:3px}
+    #emk-lp .emk-kar__cap{position:absolute;left:24px;right:24px;bottom:24px;z-index:1;display:flex;flex-direction:column}
+    #emk-lp .emk-kar__cap b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#F5F1E8}
+    #emk-lp .emk-kar__cap span{font-size:14px;font-weight:600;color:#DFA438;margin-top:8px}
+    #emk-lp .emk-kar__step{display:flex;flex-direction:column;justify-content:flex-start}
+    #emk-lp .emk-kar__step img{display:block;width:100%;height:224px;object-fit:cover;flex:none}
+    #emk-lp .emk-kar__tx{padding:32px 24px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    #emk-lp .emk-kar__step h3{font-size:26px;line-height:1.12;margin-bottom:24px}
+    #emk-lp .emk-kar__card h3{font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.03em;color:#F5F1E8;margin:0 0 8px}
+    #emk-lp .emk-kar__card p{font-size:16px;line-height:1.6;color:#D6D1C4;margin:0}
+    #emk-lp .emk-kar .emk-kar__cta{background:#DFA438;padding:32px 24px;display:flex;flex-direction:column}
+    #emk-lp .emk-kar__cta h3{font-size:26px;line-height:1.12;color:#111111;margin-bottom:24px}
+    #emk-lp .emk-kar__cta p{color:#2A2411;margin-top:auto}
+    #emk-lp .emk-kar__btn{margin-top:24px;height:56px;border-radius:12px;background:#111111;color:#F5F1E8;font-weight:700;font-size:16px;letter-spacing:.03em;text-decoration:none;display:flex;align-items:center;justify-content:center}
+    #emk-lp .emk-kar__btn:hover{background:#000000}
+    #emk-lp .emk-kar__arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#F5F1E8;color:#111111;font-size:22px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);display:grid;place-items:center;font-family:'DM Sans',sans-serif}
+    #emk-lp .emk-kar__arr[hidden]{display:none}
+    #emk-lp .emk-kar__arr--prev{left:24px}
+    #emk-lp .emk-kar__arr--next{right:24px}
+    #emk-lp .emk-kar__arr:focus-visible,#emk-lp .emk-kar__btn:focus-visible{outline:2px solid #DFA438;outline-offset:3px}
+    #emk-lp .emk-kar__foot{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:32px}
+    #emk-lp .emk-rev{flex:1;min-width:0;max-width:760px}
+    #emk-lp .emk-rev__item{display:none;width:100%;box-sizing:border-box;grid-template-columns:40px auto auto minmax(0,1fr) auto;column-gap:16px;align-items:center;text-align:left;padding:8px 16px;border:0;border-radius:16px;background:#1C1B18;color:#F5F1E8;font:inherit;cursor:pointer}
+    #emk-lp .emk-rev__item.is-on{display:grid;animation:emkRevIn .45s ease both}
+    @keyframes emkRevIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    #emk-lp .emk-rev__av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+    #emk-lp .emk-rev__av--ini{display:grid;place-items:center;background:#2A2822;color:#F5F1E8;font-size:14px;font-weight:700}
+    #emk-lp .emk-rev__who{display:flex;flex-direction:column;min-width:0}
+    #emk-lp .emk-rev__who b{font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap}
+    #emk-lp .emk-rev__who span{font-size:13px;line-height:1.4;color:#A8A396;white-space:nowrap}
+    #emk-lp .emk-rev__q{font-size:16px;line-height:1.5;font-weight:500;color:#D6D1C4;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}
+    #emk-lp .emk-rev__stars{display:inline-flex;gap:2px}
+    #emk-lp .emk-rev__stars svg{width:14px;height:14px;fill:#DFA438}
+    #emk-lp .emk-rev__more{font-size:14px;font-weight:700;color:#A8A396;white-space:nowrap}
+    #emk-lp .emk-rev__item[aria-expanded="true"]{align-items:start}
+    #emk-lp .emk-rev__item[aria-expanded="true"] .emk-rev__q{-webkit-line-clamp:unset;display:block}
+    #emk-lp .emk-rev__item:focus-visible{outline:2px solid #DFA438;outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){ #emk-lp .emk-rev__item.is-on{animation:none} }
+    #emk-lp .emk-kar__more{color:#DFA438;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+    @media (max-width:767px){
+      #emk-lp .emk-kar{padding:64px 0}
+      #emk-lp .emk-kar__head,#emk-lp .emk-kar__foot{padding:0 16px}
+      #emk-lp .emk-kar__head h2{font-size:30px;margin-bottom:32px}
+      #emk-lp .emk-kar__row{gap:16px;padding:0 16px;scroll-padding-left:16px}
+      #emk-lp .emk-kar .emk-kar__card{width:264px;height:464px}
+      #emk-lp .emk-kar__step img{height:192px}
+      #emk-lp .emk-kar__arr{top:184px}
+      #emk-lp .emk-kar__arr--prev{left:8px}
+      #emk-lp .emk-kar__arr--next{right:8px}
+      #emk-lp .emk-kar__foot{display:block;margin-top:32px}
+      #emk-lp .emk-rev__item{grid-template-columns:40px minmax(0,1fr) auto;column-gap:16px;row-gap:8px;padding:16px}
+      #emk-lp .emk-rev__stars{grid-column:3;grid-row:3;justify-self:end;align-self:center}
+      #emk-lp .emk-rev__who{grid-column:2 / -1}
+      #emk-lp .emk-rev__who b,#emk-lp .emk-rev__who span{white-space:normal}
+      #emk-lp .emk-rev__q{grid-column:1 / -1;grid-row:2;-webkit-line-clamp:1}
+      #emk-lp .emk-rev__more{grid-column:1 / 3;grid-row:3}
+      #emk-lp .emk-kar__more{display:inline-block;margin-top:24px}
+    }
     /* ===== Roterande bevisrad under hero-knapparna ===== */
     #emk-lp .emk-hp { position:relative; height:24px; margin-top:24px; overflow:hidden; }
     #emk-lp .emk-hp__item { position:absolute; inset:0; margin:0; display:flex; align-items:center; gap:8px; white-space:nowrap;
@@ -1109,37 +1179,131 @@
     </section>
 
   <!-- ===== EXEMPELFILMER ===== -->
-<section class="emk-ex" aria-labelledby="emk-ex-rubrik">
-  <div class="emk-ex__inner">
-    <div class="emk-ex__text">
-      <div class="emk-ex__head">
-        <h2 id="emk-ex-rubrik">Rätt film för<br> <em>varje behov.</em></h2>
-        <p>Vi skapar annonser som säljer, varumärkesfilmer som bygger förtroende och kundcase som övertygar.</p>
-      </div>
-      <ul class="emk-ex__tags" aria-label="Typer av film">
-        <li>Annonsfilm</li><li>Varumärkesfilm</li><li>Kundcase</li><li>Reels</li>
-      </ul>
-      <div class="emk-ex__results">
-        <div class="emk-ex__result"><b>15 miljoner+</b><span>visningar genererade åt våra kunder</span></div>
-        <div class="emk-ex__result"><b>905&nbsp;000 kr</b><span>i intäkt från 25&nbsp;000&nbsp;kr i&nbsp;annonsbudget</span></div>
-      </div>
-      <a class="emk-ex__more" href="/portfolio">Se fler filmer →</a>
+<section class="emk-ex emk-kar" aria-labelledby="emk-ex-rubrik">
+  <div class="emk-kar__head">
+    <h2 id="emk-ex-rubrik">Så får ni film varje månad.</h2>
+  </div>
+  <div class="emk-kar__wrap">
+    <div class="emk-kar__row" id="emk-kar-row">
+      <!-- BYT till presentationsfilmen när den är klar: data-src, data-full, data-poster -->
+      <button class="emk-film emk-kar__card emk-kar__film" type="button" aria-label="Spela filmen" data-src="videos/web/stg-loop.mp4" data-full="videos/stg.mp4" data-poster="videos/stg.jpg" data-ratio="9:16">
+        <span class="emk-kar__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="emk-kar__cap"><b>Se filmen</b><span>Tryck för att spela • 40 sek</span></span>
+      </button>
+      <article class="emk-kar__card emk-kar__step">
+        <div class="emk-kar__tx"><h3>Ni tappar intäkter</h3><p>Era kunder ser konkurrenternas filmer i annonser, på hemsidor och i sociala medier. Syns ni inte där blir ni bortvalda, och affärerna går till någon annan.</p></div>
+      </article>
+      <article class="emk-kar__card emk-kar__step">
+        <div class="emk-kar__tx"><h3>Vi sköter allt</h3><p>Vi tar hand om allt från idé och inspelning till färdig film varje månad, så att ni kan fokusera på verksamheten.</p></div>
+      </article>
+      <article class="emk-kar__card emk-kar__step">
+        <div class="emk-kar__tx"><h3>Bevisad effekt</h3><p>Våra filmer har gett över 15 miljoner organiska visningar, och i ett kundcase blev 37&nbsp;000&nbsp;kr i annonser 905&nbsp;000&nbsp;kr i försäljning.</p></div>
+      </article>
+      <article class="emk-kar__card emk-kar__step">
+        <div class="emk-kar__tx"><h3>Tydliga villkor</h3><p>Det kostar från 24&nbsp;500&nbsp;kr i månaden och ni får färdig film inom 3 veckor. Avtalet löper i 3 månader och har sedan 1 månads uppsägning.</p></div>
+      </article>
+      <article class="emk-kar__card emk-kar__cta">
+        <h3>Boka ett kort möte</h3>
+        <p>På 15 minuter pratar vi om era mål och visar hur ett månadsupplägg kan se ut för er, helt förutsättningslöst.</p>
+        <a class="emk-kar__btn" href="/kontakt">Boka möte</a>
+      </article>
     </div>
-
-    <div class="emk-ex__films">
-      <div class="emk-ex__group">
-      <div class="emk-ex__row">
-      <!-- BYT: data-src (mp4), data-poster (jpg), kundnamn, resultat -->
-      <button class="emk-film" type="button" aria-label="Spela film: Varumärkesfilm" data-src="videos/web/stg-loop.mp4" data-full="videos/stg.mp4" data-poster="videos/stg.jpg" data-ratio="9:16">
-        <span class="emk-film__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="emk-film__cap"><b>Varumärkesfilm</b></span>
+    <button class="emk-kar__arr emk-kar__arr--prev" type="button" aria-label="Föregående kort" hidden>←</button>
+    <button class="emk-kar__arr emk-kar__arr--next" type="button" aria-label="Nästa kort">→</button>
+  </div>
+  <div class="emk-kar__foot">
+    <div class="emk-rev" id="emk-rev" aria-label="Omdömen från kunder">
+      <button class="emk-rev__item is-on" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/hakan-svanberg.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Håkan Svanberg</b><span>Fjällfrid – Svanberg &amp; Co Invest AB</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”EMK Marketing har jobbat med Fjällfrid för att öka beläggningen i anläggningen under några år. Arbetet har varit väldigt lyckosamt och EMK Marketing har varit snabba och genomfört bra kampanjer för oss. Vi kan verkligen rekommendera EMK Marketing som en bra effektiv partner när det gäller marknadsföring.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
       </button>
-      <button class="emk-film emk-film--wide" type="button" aria-label="Spela film: Eventtrailer" data-src="videos/web/fadderiet-loop.mp4" data-full="videos/web/fadderiet.mp4" data-poster="videos/web/fadderiet.jpg" data-ratio="16:9">
-        <span class="emk-film__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="emk-film__cap"><b>Eventtrailer</b></span>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/anders-eliasson.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Anders Eliasson</b><span>Eliasson &amp; Partners</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Vi kan rekommendera EMK Marketing. De var mycket professionella att arbeta med och satte sig tidigt in i vad vi ville uppnå och förstod snabbt vår vision. Det var lätt att bolla idéer med dem om hur bilderna skulle spegla oss. Vi kände oss i trygga händer under hela processen. Vi kommer anlita EMK Marketing igen.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
       </button>
-      </div>
-      </div>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/monika-lykvist.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Monika Lykvist</b><span>We Travel Group AB</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Vi anlitade EMK Marketing och är mycket nöjda med deras arbete. De visade upp en bred kompetens och innovativt tänkande.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/christina-wissinger.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Christina Wissinger</b><span>Sportchef, STG</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Ett verkligt lyft i sociala medier. EMK har varit lyhörda, proffsiga och enkla att kommunicera med. Jag kan varmt rekommendera dem!”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/leonie-sterner-sazesh.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Leonie Sterner Sazesh</b><span>Co-founder, Joina</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Vi är mycket nöjda med filmer och bilder som EMK Marketing tog fram.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/william-broman.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>William Broman</b><span>Fd. lagkapten, svenska landslaget</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Jag är mycket imponerad av EMK Marketings arbete. De visade en hög nivå av professionalism och har varit avgörande i att bygga upp B2C-innehåll av hög kvalitet.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/lars-stenberg.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Lars Stenberg</b><span>Svenska Gymnastikförbundet</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Smidigt samarbete, proffsigt och snabbt arbete. Dessutom har Mattias en blick för vad som väsentligt. Suveränt!”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/hassan-fadavi.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Hassan Fadavi</b><span>Entreprenör</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Grymma och mycket professionella.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">ER</span>
+        <span class="emk-rev__who"><b>Emma Raask</b><span>Sportchef, Hammarbygymnasterna</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”EMK Marketing har varit lyhörda, kreativa i sina idéer och tagit fram fantastiska filmer och bilder som visar vår glädje, gemenskap och utveckling.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">RC</span>
+        <span class="emk-rev__who"><b>Rebecka Carlén</b><span>Brand Strategist &amp; Growth Hacker</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”EMK Marketing skötte allt content och paid social. De är drivna, lojala, ödmjuka och vill genuint ha ärlig feedback.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">LB</span>
+        <span class="emk-rev__who"><b>Leo Barrné</b><span>Co-founder, Heylinn</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Vi fick högkvalitativa video-reklamfilmer av EMK Marketing.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">TW</span>
+        <span class="emk-rev__who"><b>Thobias Wallin</b><span>VD, Magnolia</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Snabb och proffsig leverans med bra kommunikation genom hela processen. Väldigt smidigt samarbete och ett bra slutresultat. Rekommenderas varmt!”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">SS</span>
+        <span class="emk-rev__who"><b>Sachin Sood</b><span>Entreprenör</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”EMK Marketing har gjort ett jobb åt oss och kvaliteten på arbetet var utmärkt. Jag rekommenderar dem.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
     </div>
   </div>
 </section>
@@ -1148,116 +1312,6 @@
   <button class="emk-lb__close" type="button" aria-label="Stäng">×</button>
   <div class="emk-lb__box" id="emk-lb-box"></div>
 </div>
-
-  <!-- RESULTAT: rullande band + tre korta recensioner (direkt efter hero) -->
-  <section class="emk-res" id="emk-res" aria-label="Resultat och kundomdömen">
-    <div class="emk-wrap">
-      <p class="emk-res__title">Betrodd av företag över hela Sverige</p>
-    </div>
-    <div class="emk-wrap">
-      <div class="emk-res__viewport">
-      <div class="emk-res__grid" id="emk-res-grid" aria-roledescription="karusell" aria-label="Kundrecensioner">
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">EMK Marketing har jobbat med Fjällfrid för att öka beläggningen i anläggningen under några år. Arbetet har varit väldigt lyckosamt och EMK Marketing har varit snabba och genomfört bra kampanjer för oss. Vi kan verkligen rekommendera EMK Marketing som en bra effektiv partner när det gäller marknadsföring.</blockquote>
-            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/hakan-svanberg.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">Håkan Svanberg</span><span class="emk-res__role">Fjällfrid – Svanberg &amp; Co Invest AB</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">Vi kan rekommendera EMK Marketing. De var mycket professionella att arbeta med och satte sig tidigt in i vad vi ville uppnå och förstod snabbt vår vision. Det var lätt att bolla idéer med dem om hur bilderna skulle spegla oss. Vi kände oss i trygga händer under hela processen. Vi kommer anlita EMK Marketing igen.</blockquote>
-            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/anders-eliasson.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">Anders Eliasson</span><span class="emk-res__role">Eliasson &amp; Partners</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">Vi anlitade EMK Marketing och är mycket nöjda med deras arbete. De visade upp en bred kompetens och innovativt tänkande.</blockquote>
-            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/monika-lykvist.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">Monika Lykvist</span><span class="emk-res__role">We Travel Group AB</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">Ett verkligt lyft i sociala medier. EMK har varit lyhörda, proffsiga och enkla att kommunicera med. Jag kan varmt rekommendera dem!</blockquote>
-            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/christina-wissinger.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">Christina Wissinger</span><span class="emk-res__role">Sportchef, STG</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">Vi är mycket nöjda med filmer och bilder som EMK Marketing tog fram.</blockquote>
-            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/leonie-sterner-sazesh.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">Leonie Sterner Sazesh</span><span class="emk-res__role">Co-founder, Joina</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">Jag är mycket imponerad av EMK Marketings arbete. De visade en hög nivå av professionalism och har varit avgörande i att bygga upp B2C-innehåll av hög kvalitet.</blockquote>
-            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/william-broman.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">William Broman</span><span class="emk-res__role">Fd. lagkapten, svenska landslaget</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">Smidigt samarbete, proffsigt och snabbt arbete. Dessutom har Mattias en blick för vad som väsentligt. Suveränt!</blockquote>
-            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/lars-stenberg.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">Lars Stenberg</span><span class="emk-res__role">Svenska Gymnastikförbundet</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">Grymma och mycket professionella.</blockquote>
-            <figcaption class="emk-res__by"><img class="emk-res__av" src="images/web/av/hassan-fadavi.jpg" alt="" loading="lazy" width="160" height="160"><span class="emk-res__who"><span class="emk-res__name">Hassan Fadavi</span><span class="emk-res__role">Entreprenör</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">EMK Marketing har varit lyhörda, kreativa i sina idéer och tagit fram fantastiska filmer och bilder som visar vår glädje, gemenskap och utveckling.</blockquote>
-            <figcaption class="emk-res__by"><span class="emk-res__av emk-res__av--ini" aria-hidden="true">ER</span><span class="emk-res__who"><span class="emk-res__name">Emma Raask</span><span class="emk-res__role">Sportchef, Hammarbygymnasterna</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">EMK Marketing skötte allt content och paid social. De är drivna, lojala, ödmjuka och vill genuint ha ärlig feedback.</blockquote>
-            <figcaption class="emk-res__by"><span class="emk-res__av emk-res__av--ini" aria-hidden="true">RC</span><span class="emk-res__who"><span class="emk-res__name">Rebecka Carlén</span><span class="emk-res__role">Brand Strategist &amp; Growth Hacker</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">Vi fick högkvalitativa video-reklamfilmer av EMK Marketing.</blockquote>
-            <figcaption class="emk-res__by"><span class="emk-res__av emk-res__av--ini" aria-hidden="true">LB</span><span class="emk-res__who"><span class="emk-res__name">Leo Barrné</span><span class="emk-res__role">Co-founder, Heylinn</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">Snabb och proffsig leverans med bra kommunikation genom hela processen. Väldigt smidigt samarbete och ett bra slutresultat. Rekommenderas varmt!</blockquote>
-            <figcaption class="emk-res__by"><span class="emk-res__av emk-res__av--ini" aria-hidden="true">TW</span><span class="emk-res__who"><span class="emk-res__name">Thobias Wallin</span><span class="emk-res__role">VD, Magnolia</span></span></figcaption>
-          </div>
-        </figure>
-        <figure class="emk-res__card">
-          <div class="emk-res__body">
-            <span class="emk-res__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="emk-res__q">EMK Marketing har gjort ett jobb åt oss och kvaliteten på arbetet var utmärkt. Jag rekommenderar dem.</blockquote>
-            <figcaption class="emk-res__by"><span class="emk-res__av emk-res__av--ini" aria-hidden="true">SS</span><span class="emk-res__who"><span class="emk-res__name">Sachin Sood</span><span class="emk-res__role">Entreprenör</span></span></figcaption>
-          </div>
-        </figure>
-      </div>
-      </div>
-      <div class="emk-res__nav">
-        <div class="emk-res__dots" id="emk-res-dots"></div>
-      </div>
-    </div>
-    <div class="emk-wrap">
-
-    </div>
-  </section>
 
   <!-- TIDSLINJE: sidan scrollar och tidslinjen glider i sidled. Fyra punkter: kontinuitet, fasta priser, resultatdrivet, snabba leveranser. -->
   <span id="emk-tjanster" aria-hidden="true"></span>  <!-- ankare för länkar till "Tjänster" (från menyn och andra sidor) -->
@@ -1711,6 +1765,7 @@
   var sec=document.querySelector('#emk-lp .emk-ex'); if(!sec) return;
   var group=sec.querySelector('.emk-ex__group'), label=sec.querySelector('.emk-ex__films-label'),
       row=sec.querySelector('.emk-ex__row'), films=sec.querySelector('.emk-ex__films');
+  if(!group||!row||!films) return;
   function size(){
     if (window.innerWidth < 1200){ row.style.removeProperty('--exh'); return; }
     var avail = group.clientHeight - (label ? label.offsetHeight + 14 : 0);
@@ -1752,6 +1807,41 @@
     next.classList.remove('is-out'); next.classList.add('is-on');
     setTimeout(function(){ cur.classList.remove('is-out'); }, 600);
   }, 3200);
+})();
+</script>
+<script>
+(function(){
+  var row=document.getElementById('emk-kar-row'); if(!row) return;
+  var wrap=row.parentNode, prev=wrap.querySelector('.emk-kar__arr--prev'), next=wrap.querySelector('.emk-kar__arr--next');
+  function step(){ var c=row.querySelector('.emk-kar__card'); return c ? c.offsetWidth + parseFloat(getComputedStyle(row).columnGap||16) : 280; }
+  function upd(){ prev.hidden = row.scrollLeft < 8; next.hidden = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; }
+  var smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  prev.addEventListener('click', function(){ row.scrollBy({left:-step(), behavior:smooth}); });
+  next.addEventListener('click', function(){ row.scrollBy({left:step(), behavior:smooth}); });
+  row.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('emk-rev'); if(!box) return;
+  var items=Array.prototype.slice.call(box.querySelectorAll('.emk-rev__item')); if(!items.length) return;
+  var i=0, open=false, hover=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  items.forEach(function(it){
+    var more=it.querySelector('.emk-rev__more'), q=it.querySelector('.emk-rev__q');
+    it.addEventListener('click', function(){
+      open = it.getAttribute('aria-expanded') !== 'true';
+      it.setAttribute('aria-expanded', open ? 'true' : 'false');
+      more.textContent = open ? 'Visa mindre' : 'Läs mer';
+    });
+  });
+  box.addEventListener('mouseenter', function(){ hover=true; });
+  box.addEventListener('mouseleave', function(){ hover=false; });
+  if (reduce || items.length < 2) return;
+  setInterval(function(){
+    if (open || hover || document.hidden) return;
+    items[i].classList.remove('is-on'); i=(i+1)%items.length; items[i].classList.add('is-on');
+  }, 5000);
 })();
 </script>
 </body>
