@@ -472,6 +472,163 @@ main{overflow-x:clip}
   radial-gradient(45% 50% at 85% 35%,rgba(223,164,56,.16),transparent 70%),
   radial-gradient(60% 50% at 50% 100%,rgba(120,80,40,.12),transparent 70%);
   -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);filter:blur(20px)}
+
+/* ===== Ny layout dec 2026: samma kort och frågor som startsidan ===== */
+.pk-hero{text-align:left;max-width:1280px;margin:0 auto;padding:clamp(128px,14vw,176px) 48px 32px}
+.pk-hero::before{display:none}
+.pk-hero h1{margin:0;max-width:none}
+.pk-hero .lead{margin:16px 0 0}
+.pk{max-width:1280px;margin:0 auto;padding:48px 0}
+.pk h2{margin:0 0 32px;padding:0 48px;font:800 clamp(30px,3.8vw,44px)/1.1 var(--display);letter-spacing:-.03em;color:#F5F1E8;text-align:left}
+.pk-intro{margin:-16px 0 32px;padding:0 48px;font-size:17px;line-height:1.55;color:#A8A396}
+.pk-wrap{position:relative}
+.pk-row{display:flex;gap:24px;overflow-x:auto;padding:0 48px;scroll-padding-left:48px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pk-row::-webkit-scrollbar{display:none}
+.pk-card{flex:none;box-sizing:border-box;width:304px;height:496px;border-radius:24px;overflow:hidden;position:relative;background:#1C1B18;scroll-snap-align:start;display:flex;flex-direction:column}
+.pk-card img{position:absolute;left:0;top:0;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,transparent 100%)}
+.pk-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.95) 0%,rgba(17,17,17,.87) 28%,rgba(17,17,17,.87) 100%)}
+.pk-tx{position:relative;z-index:1;padding:32px 24px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.pk-step{display:block;font-size:14px;font-weight:700;color:#DFA438;margin-bottom:8px}
+.pk-card h3{margin:0;font:700 26px/1.12 var(--display);letter-spacing:-.03em;color:#F5F1E8}
+.pk-card p{margin:0;font-size:16px;line-height:1.6;color:#F5F1E8}
+.pk-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#F5F1E8;color:#111111;font:700 22px/1 var(--display);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);display:grid;place-items:center}
+.pk-arr[hidden]{display:none}
+.pk-arr--prev{left:24px}
+.pk-arr--next{right:24px}
+.pk-arr:focus-visible,.pk-btn:focus-visible{outline:2px solid #DFA438;outline-offset:3px}
+.pk-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:32px 0 0;padding:0 48px}
+.pk-btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border-radius:12px;background:#DFA438;color:#111111;font:700 16px/1 var(--display);letter-spacing:.03em;text-decoration:none}
+.pk-btn:hover{background:#ecb44b}
+.pk-cta span{font-size:14px;color:#A8A396}
+.pk-ni{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding-left:48px;padding-right:48px;padding-bottom:96px;align-items:start}
+.pk-ni h2,.pk-ni .pk-intro{padding:0}
+.pk-ni .pk-intro{margin:-16px 0 0}
+.pk-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(245,241,232,.12)}
+.pk-list li{padding:24px 0;border-bottom:1px solid rgba(245,241,232,.12)}
+.pk-list h3{margin:0 0 8px;font:700 22px/1.2 var(--display);letter-spacing:-.02em;color:#F5F1E8}
+.pk-list p{margin:0;font-size:16px;line-height:1.6;color:#D6D1C4}
+@media (max-width:767px){
+  .pk-hero{padding:112px 16px 16px}
+  .pk{padding:32px 0}
+  .pk h2{padding:0 16px;font-size:30px}
+  .pk-intro{padding:0 16px}
+  .pk-row{gap:16px;padding:0 16px;scroll-padding-left:16px}
+  .pk-card{width:264px;height:464px}
+  .pk-arr--prev{left:8px}
+  .pk-arr--next{right:8px}
+  .pk-cta{padding:0 16px;gap:16px}
+  .pk-btn{width:100%}
+  .pk-ni{grid-template-columns:minmax(0,1fr);gap:32px;padding-left:16px;padding-right:16px;padding-bottom:64px}
+  .pk-ni h2,.pk-ni .pk-intro{padding:0}
+}
+/* Recensionsruta och frågor, samma som på startsidan */
+    #emk-lp .emk-rev{flex:1;min-width:0;max-width:760px}
+    #emk-lp .emk-rev__item{display:none;width:100%;box-sizing:border-box;grid-template-columns:40px auto auto minmax(0,1fr) auto;column-gap:16px;align-items:center;text-align:left;padding:8px 16px;border:0;border-radius:16px;background:#1C1B18;color:#F5F1E8;font:inherit;cursor:pointer}
+    #emk-lp .emk-rev__item.is-on{display:grid;animation:emkRevIn .45s ease both}
+    @keyframes emkRevIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    #emk-lp .emk-rev__av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+    #emk-lp .emk-rev__av--ini{display:grid;place-items:center;background:#2A2822;color:#F5F1E8;font-size:14px;font-weight:700}
+    #emk-lp .emk-rev__who{display:flex;flex-direction:column;min-width:0}
+    #emk-lp .emk-rev__who b{font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap}
+    #emk-lp .emk-rev__who span{font-size:13px;line-height:1.4;color:#A8A396;white-space:nowrap}
+    #emk-lp .emk-rev__q{font-size:16px;line-height:1.5;font-weight:500;color:#D6D1C4;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}
+    #emk-lp .emk-rev{touch-action:pan-y;position:relative}
+    #emk-lp .emk-rev::after{content:"";position:absolute;top:0;right:0;bottom:10px;width:112px;border-radius:0 16px 16px 0;background:linear-gradient(90deg,rgba(245,241,232,0),rgba(245,241,232,.22));opacity:0;pointer-events:none}
+    #emk-lp .emk-rev.is-hint::after{animation:emkRevHint 1.2s ease-out .25s both}
+    @keyframes emkRevHint{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){ #emk-lp .emk-rev.is-hint::after{animation:none} }
+    #emk-lp .emk-rev__bar{height:2px;margin:8px 16px 0;border-radius:2px;background:rgba(245,241,232,.14);overflow:hidden;opacity:0;transition:opacity .5s ease}
+    #emk-lp .emk-rev__bar.is-show{opacity:1;transition-duration:.15s}
+    #emk-lp .emk-rev__bar span{display:block;height:100%;width:7.6923%;border-radius:2px;background:#F5F1E8;transition:transform .3s ease}
+    #emk-lp .emk-rev[data-dir="-1"] .emk-rev__item.is-on{animation-name:emkRevInL}
+    #emk-lp .emk-rev[data-dir="1"] .emk-rev__item.is-on{animation-name:emkRevInR}
+    @keyframes emkRevInR{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+    @keyframes emkRevInL{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+    #emk-lp .emk-rev__stars{display:inline-flex;gap:2px}
+    #emk-lp .emk-rev__stars svg{width:14px;height:14px;fill:#DFA438}
+    #emk-lp .emk-rev__more{font-size:14px;font-weight:700;color:#A8A396;white-space:nowrap}
+    #emk-lp .emk-rev__item[aria-expanded="true"]{align-items:start}
+    #emk-lp .emk-rev__item[aria-expanded="true"] .emk-rev__q{-webkit-line-clamp:unset;display:block}
+    #emk-lp .emk-rev__item:focus-visible{outline:2px solid #DFA438;outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){ #emk-lp .emk-rev__item.is-on{animation:none} }
+@media (max-width:767px){
+      #emk-lp .emk-rev__item{grid-template-columns:40px minmax(0,1fr) auto;column-gap:16px;row-gap:8px;padding:16px}
+      #emk-lp .emk-rev__stars{grid-column:3;grid-row:3;justify-self:end;align-self:center}
+      #emk-lp .emk-rev__who{grid-column:2 / -1}
+      #emk-lp .emk-rev__who b,#emk-lp .emk-rev__who span{white-space:normal}
+      #emk-lp .emk-rev__q{grid-column:1 / -1;grid-row:2;-webkit-line-clamp:1}
+      #emk-lp .emk-rev__more{grid-column:1 / 3;grid-row:3}
+}
+    #emk-lp .emk-qz{padding:0 0 96px;background:#111111;scroll-margin-top:96px}
+    #emk-lp .emk-qz__inner{box-sizing:border-box;max-width:1280px;margin:0 auto;padding:0 48px}
+    #emk-lp .emk-qz__card{position:relative;box-sizing:border-box;max-width:640px;margin:0 auto;min-height:720px;border-radius:24px;background:#1C1B18;overflow:hidden;display:flex;flex-direction:column}
+    #emk-lp .emk-qz__bar{position:absolute;left:0;right:0;top:0;height:2px;z-index:2}
+    #emk-lp .emk-qz__bar span{display:block;height:100%;width:0;background:#DFA438;transition:width .35s ease}
+    #emk-lp .emk-qz__step{border:0;margin:0;padding:48px 40px 0;min-width:0;display:flex;flex-direction:column;flex:1}
+    #emk-lp .emk-qz__step[hidden]{display:none}
+    #emk-lp .emk-qz__step.is-on{animation:emkQzIn .35s ease both}
+    @keyframes emkQzIn{from{opacity:0}to{opacity:1}}
+    #emk-lp .emk-qz__hook{position:relative;padding:0;justify-content:flex-end}
+    #emk-lp .emk-qz__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+    #emk-lp .emk-qz__hook::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,0) 0%,rgba(17,17,17,0) 42%,rgba(17,17,17,.55) 66%,rgba(17,17,17,.9) 100%)}
+    #emk-lp .emk-qz__over{position:relative;z-index:1;padding:40px}
+    #emk-lp .emk-qz__num{font-size:96px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#F5F1E8;text-shadow:0 2px 24px rgba(0,0,0,.6);margin:0 0 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #emk-lp .emk-qz h2{font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:#F5F1E8;text-shadow:0 1px 16px rgba(0,0,0,.7);margin:0 0 8px}
+    #emk-lp .emk-qz__lead{font-size:16px;line-height:1.5;color:#D6D1C4;text-shadow:0 1px 16px rgba(0,0,0,.7);margin:0 0 24px}
+    #emk-lp .emk-qz h3{padding:0;font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.03em;color:#F5F1E8;margin:0 0 24px;text-wrap:balance}
+    #emk-lp .emk-qz__opts{display:flex;flex-direction:column;border-top:1px solid rgba(245,241,232,.12)}
+    #emk-lp .emk-qz__opt{position:relative;display:block;cursor:pointer}
+    #emk-lp .emk-qz__opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+    #emk-lp .emk-qz__opt span{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:16px 0;border-bottom:1px solid rgba(245,241,232,.12);font-size:18px;font-weight:500;line-height:1.3;color:#F5F1E8;transition:color .15s ease,padding .2s ease}
+    #emk-lp .emk-qz__opt span::after{content:"→";flex:none;font-size:18px;color:rgba(245,241,232,.35);transition:color .15s ease,transform .2s ease}
+    #emk-lp .emk-qz__opt:hover span::after{color:#DFA438;transform:translateX(4px)}
+    #emk-lp .emk-qz__opt input:checked + span{color:#DFA438}
+    #emk-lp .emk-qz__opt input:checked + span::after{color:#DFA438;transform:translateX(4px)}
+    #emk-lp .emk-qz__opt input:focus-visible + span{outline:2px solid #DFA438;outline-offset:3px}
+    #emk-lp .emk-qz__hint{font-size:14px;font-weight:600;color:#A8A396;margin:-16px 0 16px}
+    #emk-lp .emk-qz__step--multi .emk-qz__opt span::after{content:"";width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(245,241,232,.35);font-size:14px;font-weight:800;line-height:20px;text-align:center;transform:none}
+    #emk-lp .emk-qz__step--multi .emk-qz__opt:hover span::after{transform:none;box-shadow:inset 0 0 0 1.5px #DFA438}
+    #emk-lp .emk-qz__step--multi .emk-qz__opt input:checked + span::after{content:"✓";background:#DFA438;color:#111111;box-shadow:none;transform:none}
+    #emk-lp .emk-qz__other{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#A8A396;margin-top:24px}
+    #emk-lp .emk-qz__other input{box-sizing:border-box;width:100%;height:48px;padding:0;border:0;border-bottom:1px solid rgba(245,241,232,.25);border-radius:0;background:transparent;color:#F5F1E8;font:inherit;font-size:18px;font-weight:500}
+    #emk-lp .emk-qz__other input::placeholder{color:rgba(245,241,232,.3)}
+    #emk-lp .emk-qz__other input:focus{outline:none;border-bottom-color:#DFA438}
+    #emk-lp .emk-qz__btn--next{margin-top:32px}
+    #emk-lp .emk-qz__other[hidden],#emk-lp .emk-qz__btn[hidden]{display:none}
+    #emk-lp .emk-qz .emk-rev--mini{max-width:none;margin-top:40px;padding-top:32px;border-top:1px solid rgba(245,241,232,.12)}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__item{background:#262420;grid-template-columns:40px minmax(0,1fr) auto;row-gap:8px;padding:16px}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__who{grid-column:2 / -1}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__who b,#emk-lp .emk-qz .emk-rev--mini .emk-rev__who span{white-space:normal}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__q{grid-column:1 / -1;grid-row:2;-webkit-line-clamp:2}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__item[aria-expanded="true"] .emk-rev__q{-webkit-line-clamp:unset}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__more{grid-column:1 / 3;grid-row:3}
+    #emk-lp .emk-qz .emk-rev--mini .emk-rev__stars{grid-column:3;grid-row:3;justify-self:end;align-self:center}
+    #emk-lp .emk-qz .emk-rev--mini::after{top:32px}
+    #emk-lp .emk-qz__fields{display:flex;flex-direction:column;gap:24px}
+    #emk-lp .emk-qz__fields label{display:flex;flex-direction:column;gap:0;font-size:14px;font-weight:600;color:#A8A396}
+    #emk-lp .emk-qz__fields input{box-sizing:border-box;width:100%;height:48px;padding:0;border-radius:0;border:0;border-bottom:1px solid rgba(245,241,232,.25);background:transparent;color:#F5F1E8;font:inherit;font-size:18px;font-weight:500}
+    #emk-lp .emk-qz__fields input:focus{outline:none;border-bottom-color:#DFA438}
+    #emk-lp .emk-qz__btn{width:100%;height:56px;border:0;border-radius:12px;background:#DFA438;color:#111111;font-family:'DM Sans',sans-serif;font-size:18px;font-weight:700;letter-spacing:.03em;cursor:pointer}
+    #emk-lp .emk-qz__fields + .emk-qz__btn{margin-top:32px}
+    #emk-lp .emk-qz__btn:hover{background:#ecb44b}
+    #emk-lp .emk-qz__btn:focus-visible,#emk-lp .emk-qz__back:focus-visible{outline:2px solid #DFA438;outline-offset:3px}
+    #emk-lp .emk-qz__note{font-size:14px;color:#A8A396;margin:16px 0 0;text-align:center}
+    #emk-lp .emk-qz__back{align-self:flex-start;margin:24px 40px 32px;padding:8px 0;border:0;background:none;color:#A8A396;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+    #emk-lp .emk-qz__back[hidden]{display:none}
+    @media (max-width:767px){
+      #emk-lp .emk-qz{padding-bottom:64px}
+      #emk-lp .emk-qz__inner{padding:0 16px}
+      #emk-lp .emk-qz__card{min-height:640px}
+      #emk-lp .emk-qz__step{padding:40px 24px 0}
+      #emk-lp .emk-qz__hook{padding:0}
+      #emk-lp .emk-qz__over{padding:24px}
+      #emk-lp .emk-qz__num{font-size:80px}
+      #emk-lp .emk-qz h2{font-size:17px}
+      #emk-lp .emk-qz h3{font-size:24px}
+      #emk-lp .emk-qz__opt span{font-size:17px;min-height:64px}
+      #emk-lp .emk-qz__back{margin:16px 24px 24px}
+    }
+    @media (prefers-reduced-motion:reduce){ #emk-lp .emk-qz__step.is-on{animation:none} #emk-lp .emk-qz__bar span{transition:none} }
 </style>
 </head>
 <body>
@@ -490,102 +647,280 @@ main{overflow-x:clip}
 </div>
 
 <main>
-<section class="p-hero" aria-labelledby="p-rubrik">
+<section class="p-hero pk-hero" aria-labelledby="p-rubrik">
   <h1 id="p-rubrik">Så går det till.</h1>
   <p class="lead">Från första samtal till nya filmer varje månad. Ni lägger lite tid, vi sköter resten.</p>
 </section>
 
-<section class="sec sk-sec" aria-labelledby="start-rubrik">
-  <p class="kick">Kom igång</p>
-  <h2 id="start-rubrik">Tre steg <em>till första filmen.</em></h2>
-  
-  <div class="sk" data-sk>
-    <div class="sk-track">
-      <article class="sk-card is-on" tabindex="0" data-i="0">
-        <div class="sk-img"><img src="images/web/p-samtal.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 1</span></div>
-        <div class="sk-body"><h3>Kort samtal</h3><p>15 minuter där ni berättar om verksamheten och vad ni vill uppnå. Vi föreslår ett paket som passar.</p></div>
+<section class="pk" aria-labelledby="start-rubrik">
+  <h2 id="start-rubrik">Tre steg till första filmen.</h2>
+  <div class="pk-wrap" data-pk>
+    <div class="pk-row">
+      <article class="pk-card">
+        <img src="images/web/p-samtal.jpg" alt="" loading="lazy" decoding="async">
+        <div class="pk-tx"><div><span class="pk-step">Steg 1</span><h3>Kort samtal</h3></div><p>På 15 minuter berättar ni om verksamheten och vad ni vill uppnå. Vi föreslår ett paket som passar.</p></div>
       </article>
-      <article class="sk-card" tabindex="0" data-i="1">
-        <div class="sk-img"><img src="images/web/p-mote.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 2</span></div>
-        <div class="sk-body"><h3>Uppstartsmöte</h3><p>Vi går igenom mål, målgrupp och kanaler och planerar de första filmerna tillsammans.</p></div>
+      <article class="pk-card">
+        <img src="images/web/p-mote.jpg" alt="" loading="lazy" decoding="async">
+        <div class="pk-tx"><div><span class="pk-step">Steg 2</span><h3>Uppstartsmöte</h3></div><p>Vi går igenom mål, målgrupp och kanaler och planerar de första filmerna tillsammans.</p></div>
       </article>
-      <article class="sk-card" tabindex="0" data-i="2">
-        <div class="sk-img"><img src="images/web/p-inspelning.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 3</span></div>
-        <div class="sk-body"><h3>Första inspelningen</h3><p>Vi kommer ut med fotograf och utrustning. Färdiga filmer inom 3 veckor från inspelning.</p></div>
+      <article class="pk-card">
+        <img src="images/web/p-inspelning.jpg" alt="" loading="lazy" decoding="async">
+        <div class="pk-tx"><div><span class="pk-step">Steg 3</span><h3>Första inspelningen</h3></div><p>Vi kommer ut med fotograf och utrustning. Ni får färdiga filmer inom 3 veckor från inspelningen.</p></div>
       </article>
     </div>
+    <button class="pk-arr pk-arr--prev" type="button" aria-label="Föregående kort" hidden>←</button>
+    <button class="pk-arr pk-arr--next" type="button" aria-label="Nästa kort">→</button>
   </div>
-  <div class="sk-nav"><button type="button" class="sk-prev" aria-label="Föregående">←</button><span class="sk-dots"></span><button type="button" class="sk-next" aria-label="Nästa">→</button></div>
-  <p class="st-cta"><a class="cta" href="/kontakt.html">Boka 15 min samtal →</a><span>Helt utan förpliktelser.</span></p>
+  <p class="pk-cta"><a class="pk-btn" href="/kontakt">Boka möte</a><span>15 minuter, helt utan förpliktelser.</span></p>
 </section>
 
-<section class="sec sk-sec" aria-labelledby="manad-rubrik">
-  <p class="kick">Varje månad</p>
-  <h2 id="manad-rubrik">Samma produktion, <em>varje månad.</em></h2>
-  <p class="intro">När samarbetet är igång följer varje månad samma flöde.</p>
-  <div class="sk" data-sk>
-    <div class="sk-track">
-      <article class="sk-card is-on" tabindex="0" data-i="0">
-        <div class="sk-img"><img src="images/web/p-samtal.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 1</span></div>
-        <div class="sk-body"><h3>Strategi</h3><p>Vi går igenom vad som fungerat och planerar nästa månads filmer utifrån det.</p></div>
+<section class="pk" aria-labelledby="manad-rubrik">
+  <h2 id="manad-rubrik">Samma flöde varje månad.</h2>
+  <p class="pk-intro">När samarbetet är igång följer varje månad samma sex steg.</p>
+  <div class="pk-wrap" data-pk>
+    <div class="pk-row">
+      <article class="pk-card">
+        <img src="images/web/p-plats.jpg" alt="" loading="lazy" decoding="async">
+        <div class="pk-tx"><div><span class="pk-step">Steg 1</span><h3>Strategi</h3></div><p>Vi går igenom vad som har fungerat och planerar nästa månads filmer utifrån det.</p></div>
       </article>
-      <article class="sk-card" tabindex="0" data-i="1">
-        <div class="sk-img"><img src="images/web/p-manus.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 2</span></div>
-        <div class="sk-body"><h3>Idé och manus</h3><p>Vi tar fram koncept och manus. Ni godkänner innan vi spelar in.</p></div>
+      <article class="pk-card">
+        <img src="images/web/p-manus.jpg" alt="" loading="lazy" decoding="async">
+        <div class="pk-tx"><div><span class="pk-step">Steg 2</span><h3>Idé och manus</h3></div><p>Vi tar fram koncept och manus. Ni godkänner innan vi spelar in.</p></div>
       </article>
-      <article class="sk-card" tabindex="0" data-i="2">
-        <div class="sk-img"><img src="images/web/p-inspelning.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 3</span></div>
-        <div class="sk-body"><h3>Inspelning</h3><p>Fotograf, kamera, ljud och ljus. Inget ni behöver ordna själva.</p></div>
+      <article class="pk-card">
+        <img src="images/web/p-inspelning.jpg" alt="" loading="lazy" decoding="async">
+        <div class="pk-tx"><div><span class="pk-step">Steg 3</span><h3>Inspelning</h3></div><p>Vi tar med fotograf, kamera, ljud och ljus. Ni behöver inte ordna något själva.</p></div>
       </article>
-      <article class="sk-card" tabindex="0" data-i="3">
-        <div class="sk-img"><img src="images/web/p-klipp.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 4</span></div>
-        <div class="sk-body"><h3>Klippning</h3><p>Redigering, färg, ljud, musik och undertexter.</p></div>
+      <article class="pk-card">
+        <img src="images/web/p-klipp.jpg" alt="" loading="lazy" decoding="async">
+        <div class="pk-tx"><div><span class="pk-step">Steg 4</span><h3>Klippning</h3></div><p>Vi redigerar och lägger färg, ljud, musik och undertexter.</p></div>
       </article>
-      <article class="sk-card" tabindex="0" data-i="4">
-        <div class="sk-img"><img src="images/web/p-feedback.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 5</span></div>
-        <div class="sk-body"><h3>Feedback</h3><p>Ni tycker till, vi justerar tills filmen sitter.</p></div>
+      <article class="pk-card">
+        <img src="images/web/p-feedback.jpg" alt="" loading="lazy" decoding="async">
+        <div class="pk-tx"><div><span class="pk-step">Steg 5</span><h3>Feedback</h3></div><p>Ni tittar på filmen och samlar era synpunkter i en feedbackrunda. Sedan justerar vi.</p></div>
       </article>
-      <article class="sk-card" tabindex="0" data-i="5">
-        <div class="sk-img"><img src="images/web/p-leverans.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 6</span></div>
-        <div class="sk-body"><h3>Leverans</h3><p>9:16, 1:1 och 16:9, klara för hemsida, sociala medier och annonser. Sen börjar nästa månad.</p></div>
+      <article class="pk-card">
+        <img src="images/web/p-leverans.jpg" alt="" loading="lazy" decoding="async">
+        <div class="pk-tx"><div><span class="pk-step">Steg 6</span><h3>Leverans</h3></div><p>Ni får filmerna i 9:16, 1:1 och 16:9, klara för hemsida, sociala medier och annonser.</p></div>
       </article>
     </div>
+    <button class="pk-arr pk-arr--prev" type="button" aria-label="Föregående kort" hidden>←</button>
+    <button class="pk-arr pk-arr--next" type="button" aria-label="Nästa kort">→</button>
   </div>
-  <div class="sk-nav"><button type="button" class="sk-prev" aria-label="Föregående">←</button><span class="sk-dots"></span><button type="button" class="sk-next" aria-label="Nästa">→</button></div>
 </section>
 
-<section class="sec sk-sec" aria-labelledby="ni-rubrik">
-  <p class="kick">Er del</p>
-  <h2 id="ni-rubrik">Det här <em>behöver ni göra.</em></h2>
-  
-  <div class="sk" data-sk>
-    <div class="sk-track">
-      <article class="sk-card is-on" tabindex="0" data-i="0">
-        <div class="sk-img"><img src="images/web/p-manus.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 1</span></div>
-        <div class="sk-body"><h3>Godkänna manus</h3><p>Ni säger ja eller ber om ändringar innan vi spelar in.</p></div>
-      </article>
-      <article class="sk-card" tabindex="0" data-i="1">
-        <div class="sk-img"><img src="images/web/p-plats.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 2</span></div>
-        <div class="sk-body"><h3>Vara med vid behov</h3><p>Ofta kan vi filma utan att ni behöver vara på plats.</p></div>
-      </article>
-      <article class="sk-card" tabindex="0" data-i="2">
-        <div class="sk-img"><img src="images/web/p-feedback.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 3</span></div>
-        <div class="sk-body"><h3>Ge feedback</h3><p>Ni tittar på filmen och tycker till, vi justerar.</p></div>
-      </article>
-      <article class="sk-card" tabindex="0" data-i="3">
-        <div class="sk-img"><img src="images/web/p-leverans.jpg" alt="" loading="lazy"><span class="sk-pill">Steg 4</span></div>
-        <div class="sk-body"><h3>Publicera</h3><p>Eller låt oss göra det åt er, som tillägg.</p></div>
-      </article>
+<section class="pk pk-ni" aria-labelledby="ni-rubrik">
+  <div class="pk-ni__head">
+    <h2 id="ni-rubrik">Det här behöver ni göra.</h2>
+    <p class="pk-intro">Fyra saker. Resten sköter vi.</p>
+  </div>
+  <ol class="pk-list">
+    <li><h3>Godkänna manus</h3><p>Ni säger ja eller ber om ändringar innan vi spelar in.</p></li>
+    <li><h3>Vara med vid behov</h3><p>Ofta kan vi filma utan att ni behöver vara på plats.</p></li>
+    <li><h3>Ge feedback</h3><p>Ni tittar på filmen och samlar era synpunkter i en runda.</p></li>
+    <li><h3>Publicera</h3><p>Ni publicerar själva, eller låter oss göra det som tillägg.</p></li>
+  </ol>
+</section>
+
+<div id="emk-lp">
+  <section class="emk-qz" id="emk-qz" aria-labelledby="emk-qz-rubrik">
+    <div class="emk-qz__inner">
+      <form class="emk-qz__card" id="emk-qz-form" action="https://formsubmit.co/info@emkmarketing.se" method="POST">
+        <input type="hidden" name="_subject" value="Ny lead – Frågorna på Så funkar det">
+        <input type="hidden" name="_next" value="https://emkmarketing.se/tack.html">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_cc" value="mattias.larsson@emkmarketing.se">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="Sida" value="/process (frågorna)">
+        <div class="emk-qz__bar" aria-hidden="true"><span></span></div>
+        <div class="emk-qz__step emk-qz__hook is-on" data-step="0">
+          <img class="emk-qz__img" src="images/portfolio/bild-16.jpg" alt="" loading="lazy">
+          <div class="emk-qz__over">
+            <p class="emk-qz__num" id="emk-qz-num">3×</p>
+            <h2 id="emk-qz-rubrik">Så mycket billigare blev varje resultat för en kund när våra filmer gick i annonserna.</h2>
+            <p class="emk-qz__lead">Vad skulle film kunna göra för er? Svara på några snabba frågor, så återkommer vi med ett förslag.</p>
+            <button class="emk-qz__btn" type="button" data-next>Börja</button>
+          </div>
+        </div>
+        <div class="emk-qz__step" data-step="1" role="radiogroup" aria-labelledby="emk-qz-q1" hidden>
+          <h3 id="emk-qz-q1">Vilken roll har du?</h3>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Grundare eller vd"><span>Grundare eller vd</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Marknadschef"><span>Marknadschef</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Marknadsförare eller kommunikatör"><span>Marknadsförare eller kommunikatör</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Roll" value="Något annat" data-other><span>Något annat</span></label>
+          </div>
+          <label class="emk-qz__other" hidden>Vilken roll har du?<input type="text" name="Roll, annat" placeholder="Skriv här" autocomplete="organization-title"></label>
+          <button class="emk-qz__btn emk-qz__btn--next" type="button" data-next hidden>Nästa</button>
+        </div>
+        <div class="emk-qz__step" data-step="2" role="radiogroup" aria-labelledby="emk-qz-q2" hidden>
+          <h3 id="emk-qz-q2">Hur många är ni i företaget?</h3>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="1–5 personer"><span>1–5 personer</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="6–20 personer"><span>6–20 personer</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="21–50 personer"><span>21–50 personer</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="51–200 personer"><span>51–200 personer</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Bolagsstorlek" value="Fler än 200"><span>Fler än 200</span></label>
+          </div>
+        </div>
+        <div class="emk-qz__step" data-step="3" role="radiogroup" aria-labelledby="emk-qz-q3" hidden>
+          <h3 id="emk-qz-q3">Hur mycket lade ni på film förra året?</h3>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="Inget"><span>Inget</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="Under 50 000 kr"><span>Under 50 000 kr</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="50 000–150 000 kr"><span>50 000–150 000 kr</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="150 000–500 000 kr"><span>150 000–500 000 kr</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Filmbudget förra året" value="Över 500 000 kr"><span>Över 500 000 kr</span></label>
+          </div>
+        </div>
+        <div class="emk-qz__step emk-qz__step--multi" data-step="4" role="group" aria-labelledby="emk-qz-q4" hidden>
+          <h3 id="emk-qz-q4">Vad vill ni att film ska göra för er?</h3>
+          <p class="emk-qz__hint">Välj ett eller flera.</p>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="checkbox" value="Ge oss fler kunder"><span>Ge oss fler kunder</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Göra oss mer synliga"><span>Göra oss mer synliga</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Bygga förtroende för varumärket"><span>Bygga förtroende för varumärket</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Förklara vad vi gör"><span>Förklara vad vi gör</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Ge oss innehåll till sociala medier"><span>Ge oss innehåll till sociala medier</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Hjälpa oss att rekrytera"><span>Hjälpa oss att rekrytera</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Lansera något nytt"><span>Lansera något nytt</span></label>
+          </div>
+          <input type="hidden" name="Mål" value="">
+          <button class="emk-qz__btn emk-qz__btn--next" type="button" data-next>Nästa</button>
+        </div>
+        <div class="emk-qz__step emk-qz__step--multi" data-step="5" role="group" aria-labelledby="emk-qz-q5" hidden>
+          <h3 id="emk-qz-q5">Vad är era största problem just nu?</h3>
+          <p class="emk-qz__hint">Välj ett eller flera.</p>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="checkbox" value="Tiden räcker inte till"><span>Tiden räcker inte till</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Vi vet inte vad vi ska filma"><span>Vi vet inte vad vi ska filma</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Det vi gör ger inga resultat"><span>Det vi gör ger inga resultat</span></label>
+            <label class="emk-qz__opt"><input type="checkbox" value="Vi har ingen som kan filma"><span>Vi har ingen som kan filma</span></label>
+          </div>
+          <label class="emk-qz__other">Något annat?<input type="text" name="Annat problem" placeholder="Skriv här" autocomplete="off"></label>
+          <input type="hidden" name="Största problem" value="">
+          <button class="emk-qz__btn emk-qz__btn--next" type="button" data-next>Nästa</button>
+        </div>
+        <div class="emk-qz__step" data-step="6" role="radiogroup" aria-labelledby="emk-qz-q6" hidden>
+          <h3 id="emk-qz-q6">När vill ni komma igång?</h3>
+          <div class="emk-qz__opts">
+            <label class="emk-qz__opt"><input type="radio" name="Tidsram" value="Så snart som möjligt"><span>Så snart som möjligt</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Tidsram" value="Inom tre månader"><span>Inom tre månader</span></label>
+            <label class="emk-qz__opt"><input type="radio" name="Tidsram" value="Vi tittar bara just nu"><span>Vi tittar bara just nu</span></label>
+          </div>
+        </div>
+        <div class="emk-qz__step" data-step="7" hidden>
+          <h3>Vart ska vi skicka förslaget?</h3>
+          <div class="emk-qz__fields">
+            <label>Namn<input type="text" name="Namn" autocomplete="name" required></label>
+            <label>Företag<input type="text" name="Företag" autocomplete="organization" required></label>
+            <label>Företagsmejl<input type="email" name="Företagsmail" autocomplete="email" required></label>
+            <label>Telefon (valfritt)<input type="tel" name="Telefon" autocomplete="tel"></label>
+          </div>
+          <button class="emk-qz__btn" type="submit">Skicka</button>
+          <p class="emk-qz__note">Vi hör av oss inom 24 timmar.</p>
+          <div class="emk-rev emk-rev--mini" id="emk-rev-p" aria-label="Omdömen från kunder">
+<button class="emk-rev__item is-on" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/hakan-svanberg.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Håkan Svanberg</b><span>Fjällfrid – Svanberg &amp; Co Invest AB</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”EMK Marketing har jobbat med Fjällfrid för att öka beläggningen i anläggningen under några år. Arbetet har varit väldigt lyckosamt och EMK Marketing har varit snabba och genomfört bra kampanjer för oss. Vi kan verkligen rekommendera EMK Marketing som en bra effektiv partner när det gäller marknadsföring.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/anders-eliasson.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Anders Eliasson</b><span>Eliasson &amp; Partners</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Vi kan rekommendera EMK Marketing. De var mycket professionella att arbeta med och satte sig tidigt in i vad vi ville uppnå och förstod snabbt vår vision. Det var lätt att bolla idéer med dem om hur bilderna skulle spegla oss. Vi kände oss i trygga händer under hela processen. Vi kommer anlita EMK Marketing igen.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/monika-lykvist.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Monika Lykvist</b><span>We Travel Group AB</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Vi anlitade EMK Marketing och är mycket nöjda med deras arbete. De visade upp en bred kompetens och innovativt tänkande.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/christina-wissinger.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Christina Wissinger</b><span>Sportchef, STG</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Ett verkligt lyft i sociala medier. EMK har varit lyhörda, proffsiga och enkla att kommunicera med. Jag kan varmt rekommendera dem!”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/leonie-sterner-sazesh.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Leonie Sterner Sazesh</b><span>Co-founder, Joina</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Vi är mycket nöjda med filmer och bilder som EMK Marketing tog fram.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/william-broman.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>William Broman</b><span>Fd. lagkapten, svenska landslaget</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Jag är mycket imponerad av EMK Marketings arbete. De visade en hög nivå av professionalism och har varit avgörande i att bygga upp B2C-innehåll av hög kvalitet.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/lars-stenberg.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Lars Stenberg</b><span>Svenska Gymnastikförbundet</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Smidigt samarbete, proffsigt och snabbt arbete. Dessutom har Mattias en blick för vad som väsentligt. Suveränt!”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <img class="emk-rev__av" src="images/web/av/hassan-fadavi.jpg" alt="" loading="lazy" width="40" height="40">
+        <span class="emk-rev__who"><b>Hassan Fadavi</b><span>Entreprenör</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Grymma och mycket professionella.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">ER</span>
+        <span class="emk-rev__who"><b>Emma Raask</b><span>Sportchef, Hammarbygymnasterna</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”EMK Marketing har varit lyhörda, kreativa i sina idéer och tagit fram fantastiska filmer och bilder som visar vår glädje, gemenskap och utveckling.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">RC</span>
+        <span class="emk-rev__who"><b>Rebecka Carlén</b><span>Brand Strategist &amp; Growth Hacker</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”EMK Marketing skötte allt content och paid social. De är drivna, lojala, ödmjuka och vill genuint ha ärlig feedback.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">LB</span>
+        <span class="emk-rev__who"><b>Leo Barrné</b><span>Co-founder, Heylinn</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Vi fick högkvalitativa video-reklamfilmer av EMK Marketing.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">TW</span>
+        <span class="emk-rev__who"><b>Thobias Wallin</b><span>VD, Magnolia</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”Snabb och proffsig leverans med bra kommunikation genom hela processen. Väldigt smidigt samarbete och ett bra slutresultat. Rekommenderas varmt!”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <button class="emk-rev__item" type="button" aria-expanded="false">
+        <span class="emk-rev__av emk-rev__av--ini" aria-hidden="true">SS</span>
+        <span class="emk-rev__who"><b>Sachin Sood</b><span>Entreprenör</span></span>
+        <span class="emk-rev__stars" role="img" aria-label="5 av 5 stjärnor"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span class="emk-rev__q">”EMK Marketing har gjort ett jobb åt oss och kvaliteten på arbetet var utmärkt. Jag rekommenderar dem.”</span>
+        <span class="emk-rev__more" aria-hidden="true">Läs mer</span>
+      </button>
+      <div class="emk-rev__bar" aria-hidden="true"><span></span></div>
+</div>
+        </div>
+        <button class="emk-qz__back" type="button" hidden>← Tillbaka</button>
+      </form>
     </div>
-  </div>
-  <div class="sk-nav"><button type="button" class="sk-prev" aria-label="Föregående">←</button><span class="sk-dots"></span><button type="button" class="sk-next" aria-label="Nästa">→</button></div>
-</section>
-
-<section class="sec final glass" aria-labelledby="slut-rubrik" style="--img:url(images/web/kontakt-pexels-bg.jpg)">
-  <h2 id="slut-rubrik">Redo att <em>sätta igång?</em></h2>
-  <p>Boka ett kort samtal så går vi igenom era mål och föreslår ett upplägg.</p>
-  <a class="cta" href="/kontakt.html">Boka 15 min samtal →</a>
-</section>
+  </section>
+</div>
 </main>
 
 <footer class="emk-footer">
@@ -618,7 +953,7 @@ document.querySelectorAll('[data-stepper]').forEach(function(st){
   go(0);
 });
 </script>
-<a class="m-cta" href="/kontakt.html" id="m-cta">Boka 15 min samtal <span aria-hidden="true">→</span></a>
+<a class="m-cta" href="/kontakt" id="m-cta">Boka möte</a>
 <script>
 (function(){
   var els=[].slice.call(document.querySelectorAll('main > section'));
@@ -630,7 +965,7 @@ document.querySelectorAll('[data-stepper]').forEach(function(st){
 </script>
 <script>
 (function(){
-  var b=document.getElementById('m-cta'), hero=document.querySelector('.p-hero'), fin=document.querySelector('.final');
+  var b=document.getElementById('m-cta'), hero=document.querySelector('.p-hero'), fin=document.getElementById('emk-qz');
   if(!b||!('IntersectionObserver' in window)) return;
   var vis={hero:true,fin:false};
   function upd(){ b.classList.toggle('is-hidden', vis.hero||vis.fin); }
@@ -663,6 +998,126 @@ document.querySelectorAll('[data-sk]').forEach(function(sk){
   window.addEventListener('pointerup',function(){ if(!down) return; down=false; sk.classList.remove('is-drag'); if(moved){ var x=sk.scrollLeft+pad(),best=0,bd=1e9; cards.forEach(function(c,j){var d=Math.abs(c.offsetLeft-x); if(d<bd){bd=d;best=j;}}); go(best); setTimeout(function(){moved=false;},50);} });
   setOn(0);
 });
+</script>
+<script>
+document.querySelectorAll('[data-pk]').forEach(function(w){
+  var row=w.querySelector('.pk-row'), prev=w.querySelector('.pk-arr--prev'), next=w.querySelector('.pk-arr--next');
+  function step(){ var c=row.querySelector('.pk-card'); return c ? c.offsetWidth + parseFloat(getComputedStyle(row).columnGap||16) : 280; }
+  function upd(){ prev.hidden = row.scrollLeft < 8; next.hidden = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; }
+  var smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  prev.addEventListener('click', function(){ row.scrollBy({left:-step(), behavior:smooth}); });
+  next.addEventListener('click', function(){ row.scrollBy({left:step(), behavior:smooth}); });
+  row.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd();
+});
+</script>
+<script>
+(function(){
+  function initRev(box){
+  if(!box) return;
+  var items=Array.prototype.slice.call(box.querySelectorAll('.emk-rev__item')); if(!items.length) return;
+  var bar=box.querySelector('.emk-rev__bar'), thumb=bar && bar.querySelector('span');
+  if(thumb) thumb.style.width=(100/items.length)+'%';
+  var i=0, hover=false, pauseUntil=0, barTimer=null, dragged=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function isOpen(){ return items[i].getAttribute('aria-expanded')==='true'; }
+  function flash(){
+    if(!bar) return; bar.classList.add('is-show'); clearTimeout(barTimer);
+    barTimer=setTimeout(function(){ bar.classList.remove('is-show'); }, 900);
+  }
+  function show(n, dir){
+    var cur=items[i]; cur.classList.remove('is-on');
+    cur.setAttribute('aria-expanded','false'); cur.querySelector('.emk-rev__more').textContent='Läs mer';
+    i=(n+items.length)%items.length; box.setAttribute('data-dir', dir<0?'-1':'1'); items[i].classList.add('is-on');
+    if(thumb) thumb.style.transform='translateX('+(i*100)+'%)';
+    flash();
+  }
+  function manual(dir){ show(i+dir, dir); pauseUntil=Date.now()+12000; }
+  items.forEach(function(it){
+    it.addEventListener('click', function(){
+      if(dragged){ dragged=false; return; }
+      var open = it.getAttribute('aria-expanded') !== 'true';
+      it.setAttribute('aria-expanded', open ? 'true' : 'false');
+      it.querySelector('.emk-rev__more').textContent = open ? 'Visa mindre' : 'Läs mer';
+    });
+  });
+  var x0=null, y0=null;
+  box.addEventListener('pointerdown', function(e){ x0=e.clientX; y0=e.clientY; dragged=false; });
+  box.addEventListener('pointerup', function(e){
+    if(x0===null) return; var dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.5){ dragged=true; manual(dx<0?1:-1); setTimeout(function(){ dragged=false; }, 300); }
+  });
+  box.addEventListener('pointercancel', function(){ x0=null; });
+  var wheelAt=0;
+  box.addEventListener('wheel', function(e){
+    if(Math.abs(e.deltaX)<30 || Math.abs(e.deltaX)<Math.abs(e.deltaY) || Date.now()-wheelAt<500) return;
+    wheelAt=Date.now(); manual(e.deltaX>0?1:-1);
+  }, {passive:true});
+  box.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'){ manual(1); items[i].focus(); } else if(e.key==='ArrowLeft'){ manual(-1); items[i].focus(); }
+  });
+  if('IntersectionObserver' in window && !reduce){
+    var hint=new IntersectionObserver(function(en){
+      if(!en[0].isIntersecting) return; hint.disconnect(); box.classList.add('is-hint');
+      setTimeout(function(){ box.classList.remove('is-hint'); }, 1800);
+    }, {threshold:.9});
+    hint.observe(box);
+  }
+  box.addEventListener('mouseenter', function(){ hover=true; });
+  box.addEventListener('mouseleave', function(){ hover=false; });
+  if (reduce || items.length < 2) return;
+  setInterval(function(){
+    if (isOpen() || hover || document.hidden || Date.now()<pauseUntil) return;
+    show(i+1, 1);
+  }, 4000);
+  }
+  initRev(document.getElementById('emk-rev-p'));
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('emk-qz-form'); if(!form) return;
+  var steps=Array.prototype.slice.call(form.querySelectorAll('.emk-qz__step'));
+  var bar=form.querySelector('.emk-qz__bar span'), back=form.querySelector('.emk-qz__back'), cur=0, last=steps.length-1;
+  var multis=Array.prototype.slice.call(form.querySelectorAll('.emk-qz__step--multi'));
+  function syncMulti(){
+    multis.forEach(function(m){
+      var v=Array.prototype.map.call(m.querySelectorAll('input[type=checkbox]:checked'), function(c){ return c.value; });
+      m.querySelector('input[type=hidden]').value=v.join(', ');
+    });
+  }
+  function go(n){
+    if(n<0||n>last) return;
+    syncMulti();
+    steps[cur].hidden=true; steps[cur].classList.remove('is-on');
+    cur=n; steps[cur].hidden=false; steps[cur].classList.add('is-on');
+    bar.style.width=(cur/last*100)+'%'; back.hidden = cur===0;
+    if(window.emkTrack && cur>0) window.emkTrack('fragor_steg', {steg: cur});
+    if(cur===last){ var f=steps[cur].querySelector('input'); setTimeout(function(){ try{ f.focus({preventScroll:true}); }catch(e){} }, 380); }
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('[data-next]'), function(b){ b.addEventListener('click', function(){ go(cur+1); }); });
+  back.addEventListener('click', function(){ go(cur-1); });
+  steps.forEach(function(st, idx){
+    var other=st.querySelector('.emk-qz__other[hidden], .emk-qz__other'), otherBtn=st.querySelector('.emk-qz__btn--next');
+    var hasOtherRadio=!!st.querySelector('input[type=radio][data-other]');
+    Array.prototype.forEach.call(st.querySelectorAll('input[type=radio]'), function(r){
+      r.addEventListener('click', function(){
+        if(hasOtherRadio){
+          var isOther=r.hasAttribute('data-other');
+          other.hidden=!isOther; otherBtn.hidden=!isOther;
+          if(isOther){ setTimeout(function(){ try{ other.querySelector('input').focus({preventScroll:true}); }catch(e){} }, 60); return; }
+          other.querySelector('input').value='';
+        }
+        if(cur===idx) setTimeout(function(){ if(cur===idx) go(idx+1); }, 280);
+      });
+    });
+  });
+  form.addEventListener('submit', syncMulti);
+  form.addEventListener('keydown', function(e){
+    if(e.key!=='Enter' || cur===last || e.target.type==='button') return;
+    e.preventDefault();
+    var nb=steps[cur].querySelector('[data-next]'); if(nb && !nb.hidden) go(cur+1);
+  });
+})();
 </script>
 </body>
 </html>
