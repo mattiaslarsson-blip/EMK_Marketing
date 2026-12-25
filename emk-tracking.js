@@ -97,6 +97,49 @@ var EMK_PIXEL_ID = '';  // <-- t.ex. '123456789012345'
     form.appendChild(i);
   }
 
+  /* ---- Skydd mot spam och robotar ----
+     Adressen som formuläret skickas till finns inte i sidans HTML. Den sätts först när en
+     människa har rört formuläret. Dessutom stoppas svar som skickas orimligt snabbt eller
+     har länkar i namn och företag. */
+  function protect(form) {
+    var opened = Date.now(), real = false, sent = false;
+    function human(e) {
+      if (!e.isTrusted || real) return;
+      real = true;
+      form.action = ['https://formsubmit', 'co/' + ['mattias.larsson', 'emkmarketing.se'].join('@')].join('.');
+    }
+    ['pointerdown', 'keydown', 'touchstart', 'input', 'change'].forEach(function (ev) { form.addEventListener(ev, human, true); });
+    form.addEventListener('submit', function (e) {
+      var msg = '';
+      var trap = form.querySelector('input[name="_honey"]');
+      var link = ['Namn', 'Företag'].some(function (k) {
+        var i = form.querySelector('input[name="' + k + '"]');
+        return i && /https?:|www\.|<|>/i.test(i.value);
+      });
+      if (trap && trap.value) msg = 'Något gick fel. Mejla oss i stället på mattias.larsson@emkmarketing.se.';
+      else if (link) msg = 'Skriv bara namn och företag, utan länkar.';
+      else if (!real || Date.now() - opened < 3000) msg = 'Vänta några sekunder och försök igen.';
+      if (msg || sent) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (msg) say(form, msg);
+        return;
+      }
+      sent = true; setTimeout(function () { sent = false; }, 8000);
+      say(form, '');
+    });
+    window.addEventListener('pageshow', function () { sent = false; });
+  }
+  function say(form, text) {
+    var p = form.querySelector('.emk-form-msg');
+    if (!p) {
+      if (!text) return;
+      p = document.createElement('p'); p.className = 'emk-form-msg'; p.setAttribute('role', 'alert');
+      p.style.cssText = 'margin:16px 0 0;font-size:16px;line-height:1.5;color:#F5F1E8';
+      var b = form.querySelector('[type="submit"]'); b.parentNode.insertBefore(p, b.nextSibling);
+    }
+    p.textContent = text;
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     banner();
     /* Klick på boka-knappar, mejl och telefon */
@@ -107,11 +150,12 @@ var EMK_PIXEL_ID = '';  // <-- t.ex. '123456789012345'
       else if (h.indexOf('tel:') === 0) track('phone_click');
       else if (/kontakt|#emk-boka|#boka/.test(h)) track('cta_click', { cta_text: (a.textContent || '').trim().slice(0, 60), page: location.pathname });
     });
-    var forms = document.querySelectorAll('form[action*="formsubmit"]');
+    var forms = document.querySelectorAll('form[data-emk-form]');
     forms.forEach(function (form) {
       addHidden(form, 'Sida', location.pathname);
       addHidden(form, 'Första sida', firstPage);
       KEYS.forEach(function (k) { addHidden(form, k, saved[k]); });
+      protect(form);
       form.addEventListener('submit', function () {
         track('form_submit', { page: location.pathname });
         if (window.fbq) fbq('trackCustom', 'FormSubmit', { page: location.pathname });

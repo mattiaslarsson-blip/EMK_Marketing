@@ -2,6 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formsubmit.co https://emkmarketing.se">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
 <title>Priser för företagsfilm – fast månadspris | EMK Marketing</title>
@@ -20,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script src="emk-tracking.js"></script>
+<script src="emk-tracking.js?v=20261225"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap">
 <style>
@@ -958,7 +959,7 @@ main .glass::before,main .glass::after{display:none!important}
 <div id="emk-lp">
   <section class="emk-qz" id="emk-qz" aria-labelledby="emk-qz-rubrik">
     <div class="emk-qz__inner">
-      <form class="emk-qz__card" id="emk-qz-form" action="https://formsubmit.co/mattias.larsson@emkmarketing.se" method="POST">
+      <form class="emk-qz__card" id="emk-qz-form" data-emk-form method="POST">
         <input type="hidden" name="_subject" value="Ny lead – Frågorna på Priser">
         <input type="hidden" name="_next" value="https://emkmarketing.se/tack.html">
         <input type="hidden" name="_template" value="table">
@@ -983,7 +984,7 @@ main .glass::before,main .glass::after{display:none!important}
             <label class="emk-qz__opt"><input type="radio" name="Roll" value="Marknadsförare eller kommunikatör"><span>Marknadsförare eller kommunikatör</span></label>
             <label class="emk-qz__opt"><input type="radio" name="Roll" value="Något annat" data-other><span>Något annat</span></label>
           </div>
-          <label class="emk-qz__other" hidden>Vilken roll har du?<input type="text" name="Roll, annat" placeholder="Skriv här" autocomplete="organization-title"></label>
+          <label class="emk-qz__other" hidden>Vilken roll har du?<input type="text" name="Roll, annat" maxlength="80" placeholder="Skriv här" autocomplete="organization-title"></label>
           <button class="emk-qz__btn emk-qz__btn--next" type="button" data-next hidden>Nästa</button>
         </div>
         <div class="emk-qz__step" data-step="2" role="radiogroup" aria-labelledby="emk-qz-q2" hidden>
@@ -1030,7 +1031,7 @@ main .glass::before,main .glass::after{display:none!important}
             <label class="emk-qz__opt"><input type="checkbox" value="Det vi gör ger inga resultat"><span>Det vi gör ger inga resultat</span></label>
             <label class="emk-qz__opt"><input type="checkbox" value="Vi har ingen som kan filma"><span>Vi har ingen som kan filma</span></label>
           </div>
-          <label class="emk-qz__other">Något annat?<input type="text" name="Annat problem" placeholder="Skriv här" autocomplete="off"></label>
+          <label class="emk-qz__other">Något annat?<input type="text" name="Annat problem" maxlength="300" placeholder="Skriv här" autocomplete="off"></label>
           <input type="hidden" name="Största problem" value="">
           <button class="emk-qz__btn emk-qz__btn--next" type="button" data-next>Nästa</button>
         </div>
@@ -1045,10 +1046,10 @@ main .glass::before,main .glass::after{display:none!important}
         <div class="emk-qz__step" data-step="7" hidden>
           <h3>Vart ska vi skicka förslaget?</h3>
           <div class="emk-qz__fields">
-            <label>Namn<input type="text" name="Namn" autocomplete="name" required></label>
-            <label>Företag<input type="text" name="Företag" autocomplete="organization" required></label>
-            <label>Företagsmejl<input type="email" name="Företagsmail" autocomplete="email" required></label>
-            <label>Telefon (valfritt)<input type="tel" name="Telefon" autocomplete="tel"></label>
+            <label>Namn<input type="text" name="Namn" maxlength="80" autocomplete="name" required></label>
+            <label>Företag<input type="text" name="Företag" maxlength="100" autocomplete="organization" required></label>
+            <label>Företagsmejl<input type="email" name="Företagsmail" maxlength="120" autocomplete="email" required></label>
+            <label>Telefon (valfritt)<input type="tel" name="Telefon" maxlength="30" autocomplete="tel"></label>
           </div>
           <button class="emk-qz__btn" type="submit">Skicka</button>
           <p class="emk-qz__note">Vi hör av oss inom 24 timmar.</p>

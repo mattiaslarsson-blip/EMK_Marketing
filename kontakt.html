@@ -2,6 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formsubmit.co https://emkmarketing.se">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kontakta oss – boka ett samtal om företagsfilm | EMK Marketing</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -22,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
-<script src="emk-tracking.js"></script>
+<script src="emk-tracking.js?v=20261225"></script>
 <style>
 :root{
   --bg:#14130F; --card:#1F1D17; --card2:#2A2720; --gold:#DFA438;
@@ -273,7 +274,7 @@ label .req{color:#908C80}
     <p class="sub">Fyll i formuläret så tar vi fram en första bedömning och föreslår ett upplägg.</p>
 
     <!-- Formuläret skickas via FormSubmit till mattias.larsson@emkmarketing.se (se instruktioner) -->
-    <form action="https://formsubmit.co/mattias.larsson@emkmarketing.se" method="POST">
+    <form data-emk-form method="POST">
       <input type="hidden" name="_subject" value="Ny lead – Företagsfilm">
       <input type="hidden" name="_next" value="https://emkmarketing.se/tack.html">
       <input type="hidden" name="_template" value="table">
@@ -282,17 +283,17 @@ label .req{color:#908C80}
 
       <div class="field">
         <label for="email">Företagsmejl <span class="req">*</span></label>
-        <input id="email" type="email" name="Företagsmail" placeholder="namn@foretaget.se" required>
+        <input id="email" type="email" name="Företagsmail" maxlength="120" placeholder="namn@foretaget.se" required>
       </div>
 
       <div class="row">
         <div class="field">
           <label for="namn">Namn <span class="req">*</span></label>
-          <input id="namn" type="text" name="Namn" placeholder="För- och efternamn" required>
+          <input id="namn" type="text" name="Namn" maxlength="80" placeholder="För- och efternamn" required>
         </div>
         <div class="field">
           <label for="foretag">Företag</label>
-          <input id="foretag" type="text" name="Företag" placeholder="Företagsnamn">
+          <input id="foretag" type="text" name="Företag" maxlength="100" placeholder="Företagsnamn">
         </div>
       </div>
 
@@ -334,7 +335,7 @@ label .req{color:#908C80}
 
       <div class="field">
         <label for="msg">Något mer vi bör veta?</label>
-        <textarea id="msg" name="Meddelande" rows="3" placeholder="Valfritt"></textarea>
+        <textarea id="msg" name="Meddelande" maxlength="1500" rows="3" placeholder="Valfritt"></textarea>
       </div>
 
       <button type="submit" class="btn btn-gold">Kontakta mig →</button>
@@ -389,14 +390,14 @@ label .req{color:#908C80}
       <li>Hur långa de ska vara per kanal</li>
       <li>Checklista inför inspelning</li>
     </ul>
-    <form action="https://formsubmit.co/mattias.larsson@emkmarketing.se" method="POST">
+    <form data-emk-form method="POST">
       <input type="hidden" name="_subject" value="Guide-nedladdning – Företagsfilm">
       <input type="hidden" name="_next" value="https://emkmarketing.se/tack.html?guide=1">
       <input type="hidden" name="_autoresponse" value="Tack för att du laddade ner guiden! Här är den: https://emkmarketing.se/guide-5-filmer.pdf – Vill ni ha en filmplan för just ert företag? Svara på det här mejlet eller boka 15 minuter på https://emkmarketing.se/kontakt.html /Mattias, EMK Marketing">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <input type="text" name="Namn" placeholder="Namn" required>
+      <input type="text" name="Namn" maxlength="80" placeholder="Namn" required>
       <input type="email" name="email" placeholder="namn@foretaget.se" required>
       <button type="submit" class="btn btn-gold">Skicka guiden →</button>
     </form>
