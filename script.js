@@ -26,7 +26,7 @@ if (form) {
     const message = data.get('message') || '';
     const subject = encodeURIComponent(`Förfrågan från ${name}`);
     const body = encodeURIComponent(`Namn: ${name}\nE-post: ${email}\n\n${message}`);
-    window.location.href = `mailto:info@emkmarketing.se?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:mattias.larsson@emkmarketing.se?subject=${subject}&body=${body}`;
     status.textContent = 'Tack! Öppnar din mejlklient...';
     setTimeout(() => { status.textContent = ''; form.reset(); }, 4000);
   });
